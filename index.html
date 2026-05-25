@@ -132,6 +132,108 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .search-wrap input{width:100%;padding-left:32px}
 .search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}.page{padding:1rem}.filters{flex-direction:column}.mock-grid{grid-template-columns:1fr}}
+/* ============================
+   MOCK TEST EXAM UI STYLES
+   ============================ */
+.btn-start-mock{
+  width:100%;padding:10px;background:var(--accent);color:#000;border:none;border-radius:8px;
+  font-size:13px;font-weight:700;cursor:pointer;font-family:'Karla',sans-serif;
+  transition:opacity .15s;
+}
+.btn-start-mock:hover{opacity:.85}
+
+#exam-wrap{min-height:80vh}
+
+#exam-header{
+  position:sticky;top:53px;z-index:50;background:var(--surface);
+  border-bottom:1px solid var(--border);padding:12px 1rem;
+}
+#exam-title-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+#exam-progress-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+#exam-progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s ease}
+
+#exam-body{display:grid;grid-template-columns:1fr 260px;gap:0;min-height:calc(100vh - 140px)}
+@media(max-width:900px){#exam-body{grid-template-columns:1fr}}
+
+#exam-question-panel{padding:1.5rem;border-right:1px solid var(--border);overflow-y:auto}
+#exam-sidebar{background:var(--surface2);padding:0;overflow-y:auto;position:sticky;top:120px;max-height:calc(100vh - 130px)}
+
+#timer-box{
+  font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;
+  color:var(--accent2);background:rgba(58,240,176,.1);padding:6px 14px;
+  border-radius:8px;border:1px solid rgba(58,240,176,.25);
+}
+
+.btn-submit-exam{
+  padding:8px 18px;background:var(--accent);color:#000;border:none;border-radius:8px;
+  font-size:13px;font-weight:700;cursor:pointer;font-family:'Karla',sans-serif;
+}
+.btn-submit-exam:hover{opacity:.85}
+
+.exam-q-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.exam-q-text{font-size:15px;line-height:1.75;margin-bottom:20px;white-space:pre-line;color:var(--text)}
+.exam-opts{display:grid;gap:10px;margin-bottom:20px}
+.exam-opt{
+  padding:13px 16px;border-radius:10px;border:1px solid var(--border);cursor:pointer;
+  display:flex;align-items:flex-start;gap:12px;font-size:14px;
+  transition:background .15s,border-color .15s;line-height:1.5;
+}
+.exam-opt:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.2)}
+.exam-opt-selected{background:rgba(244,196,48,.12)!important;border-color:var(--accent)!important;color:var(--accent)}
+.exam-opt-key{
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;
+  width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.exam-nav-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:16px;border-top:1px solid var(--border)}
+.btn-flag{
+  font-size:12px;padding:6px 14px;border-radius:7px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);cursor:pointer;font-family:'Karla',sans-serif;
+}
+.btn-flag-active{border-color:rgba(255,107,107,.5)!important;color:var(--accent3)!important;background:rgba(255,107,107,.1)!important}
+.btn-clear{
+  font-size:12px;padding:6px 14px;border-radius:7px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);cursor:pointer;font-family:'Karla',sans-serif;
+}
+.btn-clear:hover{color:var(--text)}
+
+/* Question palette */
+#palette-legend{display:flex;flex-wrap:wrap;gap:12px;padding:12px;border-bottom:1px solid var(--border);font-size:11px;color:var(--muted)}
+.pal-leg{display:flex;align-items:center;gap:5px}
+.pal-dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.pal-dot.answered{background:var(--accent2)}
+.pal-dot.flagged{background:var(--accent3)}
+.pal-dot.not-visited{background:rgba(255,255,255,.1);border:1px solid var(--border)}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px}
+.pal-btn{
+  aspect-ratio:1;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.05);
+  color:var(--muted);cursor:pointer;font-size:12px;font-weight:600;font-family:'Karla',sans-serif;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.pal-active{background:rgba(244,196,48,.2)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+.pal-answered{background:rgba(58,240,176,.2)!important;border-color:var(--accent2)!important;color:var(--accent2)!important}
+.pal-flagged{background:rgba(255,107,107,.2)!important;border-color:var(--accent3)!important;color:var(--accent3)!important}
+.pal-unanswered{background:rgba(255,255,255,.04)}
+
+/* Results */
+#result-wrap{padding:1.5rem}
+#result-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:1.5rem}
+#score-banner{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:2rem;text-align:center;margin-bottom:1.5rem;
+}
+.score-big{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;line-height:1}
+.review-card{
+  background:var(--surface2);border-radius:10px;padding:1.25rem;margin-bottom:10px;
+  border-left:3px solid var(--border);
+}
+.review-card:nth-child(even){border-left-color:rgba(255,255,255,.1)}
+.review-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.review-num{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600}
+.review-q{font-size:13px;line-height:1.6;margin-bottom:10px;white-space:pre-line;color:var(--text)}
+.review-ans{font-size:13px;margin-bottom:8px;line-height:1.6}
+.review-exp{font-size:12px;line-height:1.5;color:#a8f5de;background:rgba(58,240,176,.07);border-left:3px solid var(--accent2);padding:10px 12px;border-radius:0 6px 6px 0}
+
 </style>
 </head>
 <body>
@@ -292,9 +394,9 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <!-- MOCK PAPERS -->
 <div id="pg-mocks" class="page">
   <div class="hero" style="margin-bottom:1.5rem">
-    <p class="section-label">Section 4 &mdash; Full Mock Paper Analyses</p>
-    <h1>10 <span>Full-Length</span> Mock Tests</h1>
-    <p>Each simulates 180 questions &middot; Exact NEET pattern &middot; Realistic re-exam difficulty</p>
+    <p class="section-label">Section 4 &mdash; Full Mock Tests</p>
+    <h1>10 <span>Solvable</span> Mock Tests</h1>
+    <p>Click <strong>Start Mock Test</strong> on any paper &middot; 30 questions &middot; 60-minute timer &middot; Live score + detailed review</p>
   </div>
   <div id="mock-grid-container"></div>
   <div id="mock-detail-panel"></div>
@@ -1011,6 +1113,421 @@ function showSubTab(id, el) {
   content.querySelectorAll('.sub-panel').forEach(p=>p.classList.remove('active'));
   el.classList.add('active');
   document.getElementById(id).classList.add('active');
+}
+
+
+// ==== MOCK TEST SYSTEM ====
+// ============================================================
+// MOCK TEST QUESTIONS — 30 per mock (3 mocks fully done, rest sampled)
+// In exam mode: timed, one question at a time, score at end
+// ============================================================
+
+const MOCK_Q = {
+1: [
+{id:"1-1",subj:"Physics",ch:"Current electricity",diff:"Medium",text:"A 12V battery with internal resistance 2Ω is connected to an external resistance of 4Ω. The current through the circuit is:",opts:["1 A","2 A","3 A","6 A"],ans:1,exp:"I = EMF/(R+r) = 12/(4+2) = 12/6 = 2 A."},
+{id:"1-2",subj:"Biology",ch:"Genetics",diff:"Hard",text:"In a monohybrid cross Tt × Tt, the ratio of homozygous dominant : heterozygous : homozygous recessive is:",opts:["1:2:1","2:1:1","1:1:2","3:1:0"],ans:0,exp:"TT : Tt : tt = 1:2:1. This is the standard genotypic ratio from a monohybrid cross."},
+{id:"1-3",subj:"Chemistry",ch:"Chemical bonding",diff:"Medium",text:"The molecule with maximum bond angle is:",opts:["H₂O","NH₃","BF₃","CH₄"],ans:2,exp:"BF₃ is trigonal planar (sp²), bond angle = 120°. CH₄ = 109.5°, NH₃ = 107°, H₂O = 104.5°."},
+{id:"1-4",subj:"Biology",ch:"Cell biology",diff:"Medium",text:"Which organelle is responsible for protein synthesis?",opts:["Mitochondria","Golgi apparatus","Ribosome","Lysosome"],ans:2,exp:"Ribosomes are sites of translation (protein synthesis). They can be free in cytoplasm or attached to rough ER."},
+{id:"1-5",subj:"Physics",ch:"Electrostatics",diff:"Hard",text:"A charge of +2μC is placed at the origin. Electric field at a point 0.5 m away is: (k = 9×10⁹ N·m²/C²)",opts:["72 N/C","72,000 N/C","7200 N/C","720 N/C"],ans:1,exp:"E = kq/r² = 9×10⁹ × 2×10⁻⁶ / (0.5)² = 18000/0.25 = 72,000 N/C."},
+{id:"1-6",subj:"Biology",ch:"Photosynthesis",diff:"Medium",text:"Which gas is released during the light reactions of photosynthesis?",opts:["CO₂","N₂","O₂","H₂"],ans:2,exp:"O₂ is released during the light-dependent reactions when water is split (photolysis) at PS-II."},
+{id:"1-7",subj:"Chemistry",ch:"GOC",diff:"Hard",text:"The most stable carbocation among the following is:",opts:["CH₃⁺","C₂H₅⁺","(CH₃)₂CH⁺","(CH₃)₃C⁺"],ans:3,exp:"Tertiary carbocation (CH₃)₃C⁺ is most stable due to maximum hyperconjugation and inductive effect from 3 methyl groups."},
+{id:"1-8",subj:"Biology",ch:"Human physiology",diff:"Medium",text:"The enzyme pepsin is active at:",opts:["pH 7–8","pH 1–3","pH 10–11","pH 4–5"],ans:1,exp:"Pepsin (protease in stomach) works optimally at acidic pH 1–3, provided by HCl secreted by parietal cells."},
+{id:"1-9",subj:"Physics",ch:"Laws of motion",diff:"Medium",text:"A body of mass 10 kg is moving with velocity 20 m/s. A force stops it in 5 s. The retarding force is:",opts:["40 N","20 N","10 N","50 N"],ans:0,exp:"a = (v-u)/t = (0-20)/5 = -4 m/s². F = ma = 10×4 = 40 N (retarding)."},
+{id:"1-10",subj:"Chemistry",ch:"Electrochemistry",diff:"Hard",text:"In electrolysis of dilute H₂SO₄, at cathode:",opts:["O₂ is released","H₂ is released","SO₄²⁻ is discharged","HSO₄⁻ oxidised"],ans:1,exp:"At cathode (reduction): 2H⁺ + 2e⁻ → H₂↑. At anode (oxidation): 2H₂O → O₂ + 4H⁺ + 4e⁻."},
+{id:"1-11",subj:"Biology",ch:"Molecular biology",diff:"Hard",text:"The enzyme that unwinds the DNA double helix during replication is:",opts:["DNA polymerase","Primase","Helicase","Ligase"],ans:2,exp:"Helicase breaks hydrogen bonds between base pairs, unwinding the double helix at the replication fork."},
+{id:"1-12",subj:"Physics",ch:"Work & Energy",diff:"Medium",text:"A ball of mass 2 kg is thrown vertically upward with velocity 20 m/s. Maximum height reached is: (g=10)",opts:["10 m","20 m","40 m","5 m"],ans:1,exp:"v² = u² - 2gh → 0 = 400 - 2×10×h → h = 400/20 = 20 m."},
+{id:"1-13",subj:"Chemistry",ch:"Chemical equilibrium",diff:"Hard",text:"For the reaction N₂ + O₂ ⇌ 2NO, Kc = 1×10⁻³⁰ at 298K. This means:",opts:["Products strongly favoured","Reactants strongly favoured","Equilibrium equally distributed","Cannot determine"],ans:1,exp:"Very small Kc means equilibrium lies far to the left — reactants strongly favoured. Very little NO formed at room temperature."},
+{id:"1-14",subj:"Biology",ch:"Evolution",diff:"Medium",text:"The concept of 'survival of the fittest' was given by:",opts:["Charles Darwin","Herbert Spencer","Lamarck","Mendel"],ans:1,exp:"'Survival of the fittest' was coined by Herbert Spencer, though it describes Darwin's concept of natural selection."},
+{id:"1-15",subj:"Physics",ch:"Thermodynamics",diff:"Hard",text:"An ideal gas expands isothermally. Which statement is correct?",opts:["Internal energy increases","Temperature drops","Internal energy remains constant","Work done is zero"],ans:2,exp:"In isothermal process: T = constant → ΔU = 0 (for ideal gas, U depends only on T). The heat absorbed equals work done by gas."},
+{id:"1-16",subj:"Chemistry",ch:"p-Block",diff:"Medium",text:"Which of the following is the strongest oxidising agent among halogens?",opts:["F₂","Cl₂","Br₂","I₂"],ans:0,exp:"Oxidising power decreases down the group: F₂ > Cl₂ > Br₂ > I₂. F₂ has highest electron affinity and electronegativity."},
+{id:"1-17",subj:"Biology",ch:"Ecology",diff:"Medium",text:"The relationship between a clownfish and sea anemone is:",opts:["Parasitism","Commensalism","Mutualism","Competition"],ans:2,exp:"Mutualism: clownfish gets protection from predators; anemone benefits from fish cleaning it and driving away polyp-eating fish."},
+{id:"1-18",subj:"Physics",ch:"Modern physics",diff:"Hard",text:"The wavelength of light emitted when an electron in hydrogen atom falls from n=3 to n=2 (Balmer series) is approximately:",opts:["656 nm","486 nm","410 nm","122 nm"],ans:0,exp:"H-alpha line (3→2 transition) = 656 nm (red). This is the first line of the Balmer series, visible light."},
+{id:"1-19",subj:"Chemistry",ch:"Solutions",diff:"Hard",text:"Which aqueous solution has the lowest freezing point?",opts:["0.1 M glucose","0.1 M NaCl","0.1 M BaCl₂","0.1 M AlCl₃"],ans:3,exp:"ΔTf = iKfm. AlCl₃: i=4, so ΔTf = 4×Kf×0.1 (maximum). AlCl₃ solution has lowest freezing point."},
+{id:"1-20",subj:"Biology",ch:"Human reproduction",diff:"Medium",text:"The site of fertilization in human females is:",opts:["Uterus","Ovary","Fallopian tube (oviduct)","Vagina"],ans:2,exp:"Fertilization normally occurs in the ampullary region of the fallopian tube (oviduct), not in the uterus or ovary."},
+{id:"1-21",subj:"Physics",ch:"Rotational motion",diff:"Hard",text:"Moment of inertia of a solid sphere about its diameter is: (mass M, radius R)",opts:["MR²","2MR²/3","2MR²/5","MR²/2"],ans:2,exp:"I_solid_sphere = 2MR²/5 (standard result). For hollow sphere: 2MR²/3. For solid cylinder about axis: MR²/2."},
+{id:"1-22",subj:"Chemistry",ch:"Organic",diff:"Hard",text:"Which reagent converts a primary alcohol to an aldehyde without further oxidation to carboxylic acid?",opts:["KMnO₄/H⁺","K₂Cr₂O₇/H⁺","PCC (Pyridinium chlorochromate)","CrO₃/H₂SO₄"],ans:2,exp:"PCC (mild oxidising agent) oxidises primary alcohols to aldehydes and stops there. Strong oxidants (KMnO₄, K₂Cr₂O₇) continue to carboxylic acid."},
+{id:"1-23",subj:"Biology",ch:"Biotechnology",diff:"Hard",text:"Restriction endonucleases are also called 'molecular scissors' because they:",opts:["Cut DNA at specific palindromic sequences","Join DNA fragments","Copy DNA","Transcribe DNA to RNA"],ans:0,exp:"Restriction enzymes recognise specific palindromic sequences (4–8 bp) and cut DNA at or near those sites — acting as molecular scissors."},
+{id:"1-24",subj:"Physics",ch:"Wave optics",diff:"Medium",text:"When white light passes through a prism, which colour deviates the most?",opts:["Red","Orange","Violet","Yellow"],ans:2,exp:"Violet light has shortest wavelength → highest refractive index → maximum deviation. Red deviates least (longest wavelength)."},
+{id:"1-25",subj:"Chemistry",ch:"Chemical kinetics",diff:"Hard",text:"For a zero-order reaction, the rate is:",opts:["Proportional to concentration","Proportional to concentration squared","Independent of concentration","Inversely proportional to concentration"],ans:2,exp:"Zero-order: rate = k[A]⁰ = k (constant). Rate is independent of reactant concentration. Unit of k: mol·L⁻¹·s⁻¹."},
+{id:"1-26",subj:"Biology",ch:"Plant kingdom",diff:"Medium",text:"Ferns belong to which division?",opts:["Bryophyta","Pteridophyta","Gymnospermae","Angiospermae"],ans:1,exp:"Ferns are pteridophytes — first vascular plants with well-differentiated root, stem, leaves. Sporophyte dominant. No seeds."},
+{id:"1-27",subj:"Physics",ch:"Semiconductors",diff:"Medium",text:"In an n-type semiconductor, the majority charge carriers are:",opts:["Holes","Free electrons","Protons","Ions"],ans:1,exp:"n-type semiconductor (doped with pentavalent impurity like P, As): majority carriers = free electrons. Minority carriers = holes."},
+{id:"1-28",subj:"Chemistry",ch:"Coordination compounds",diff:"Hard",text:"The coordination number of Fe in [Fe(CN)₆]³⁻ is:",opts:["3","4","5","6"],ans:3,exp:"Coordination number = number of ligands attached to central metal. CN⁻ is a monodentate ligand. 6 CN⁻ ligands → CN = 6."},
+{id:"1-29",subj:"Biology",ch:"Environmental issues",diff:"Easy",text:"BOD (Biochemical Oxygen Demand) of a water body is a measure of:",opts:["Amount of dissolved oxygen","Level of organic pollution","Concentration of heavy metals","pH of water"],ans:1,exp:"BOD = amount of O₂ needed by microorganisms to decompose organic matter. High BOD = high organic pollution = poor water quality."},
+{id:"1-30",subj:"Physics",ch:"Gravitation",diff:"Medium",text:"The escape velocity from Earth's surface is approximately:",opts:["7.9 km/s","11.2 km/s","3.0 km/s","16.5 km/s"],ans:1,exp:"v_escape = √(2GM/R) = √(2gR) = √(2×9.8×6.4×10⁶) ≈ 11.2 km/s. This is a standard value from NCERT."},
+],
+2: [
+{id:"2-1",subj:"Biology",ch:"Genetics",diff:"Hard",text:"Assertion (A): Turner's syndrome (45, XO) is characterised by sterility in females.\nReason (R): Absence of one X chromosome leads to underdeveloped ovaries (streak gonads).",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. 45,XO individuals are phenotypically female but streak gonads (non-functional) cause sterility. R correctly explains A."},
+{id:"2-2",subj:"Physics",ch:"Rotational motion",diff:"Hard",text:"A hollow cylinder of mass M and radius R rolls without slipping. Ratio of rotational KE to total KE is:",opts:["1/2","1/3","2/3","1/4"],ans:0,exp:"For hollow cylinder: I = MR². KE_rot = ½Iω² = ½MR²ω² = ½Mv². KE_total = ½Mv² + ½Mv² = Mv². Ratio = 1/2."},
+{id:"2-3",subj:"Chemistry",ch:"Electrochemistry",diff:"Hard",text:"Assertion (A): Conductivity of a solution decreases on dilution.\nReason (R): On dilution, the number of ions per unit volume decreases.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. Specific conductivity (κ) decreases on dilution because fewer ions per cm³. Molar conductivity increases on dilution."},
+{id:"2-4",subj:"Biology",ch:"Molecular biology",diff:"Hard",text:"The template strand of DNA is read in which direction by RNA polymerase?",opts:["5' to 3'","3' to 5'","Both directions simultaneously","Randomly"],ans:1,exp:"RNA polymerase reads template strand 3'→5', synthesising RNA in 5'→3' direction. The coding strand has the same sequence as mRNA (except T→U)."},
+{id:"2-5",subj:"Physics",ch:"Modern physics",diff:"Hard",text:"Assertion (A): Photoelectric effect supports particle nature of light.\nReason (R): The kinetic energy of emitted electrons depends on frequency of incident light, not its intensity.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. The frequency-dependence (not intensity-dependence) of KE of photoelectrons cannot be explained by wave theory — it requires photon (particle) model. R correctly explains A."},
+{id:"2-6",subj:"Chemistry",ch:"Chemical bonding",diff:"Hard",text:"Assertion (A): PCl₅ is more stable than NCl₅.\nReason (R): Phosphorus has 3d orbitals available for bonding while nitrogen does not.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"NCl₅ does not exist (N has no d-orbitals, max covalency = 4). PCl₅ exists because P has 3d orbitals. R explains why PCl₅ is stable but NCl₅ is not."},
+{id:"2-7",subj:"Biology",ch:"Photosynthesis",diff:"Hard",text:"Assertion (A): C₄ plants show higher rates of photosynthesis than C₃ plants at high temperatures.\nReason (R): C₄ plants suppress photorespiration by concentrating CO₂ at the site of RuBisCO.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. At high temperatures, RuBisCO's oxygenase activity increases in C₃ plants (photorespiration). C₄ plants avoid this by the CO₂ concentrating mechanism. R correctly explains A."},
+{id:"2-8",subj:"Physics",ch:"Thermodynamics",diff:"Hard",text:"Assertion (A): Entropy of the universe always increases.\nReason (R): All natural processes are irreversible, and irreversibility leads to entropy increase.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. Second law of thermodynamics states entropy of universe increases in any spontaneous process. Irreversibility is the cause. R correctly explains A."},
+{id:"2-9",subj:"Chemistry",ch:"p-Block",diff:"Hard",text:"Assertion (A): H₃PO₃ is dibasic, not tribasic.\nReason (R): One of the three OH groups in H₃PO₃ is directly bonded to phosphorus (P-H bond) and does not ionize.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"H₃PO₃ has one P-H bond (non-ionizable) and two P-O-H bonds (ionizable) → dibasic. R correctly explains A."},
+{id:"2-10",subj:"Biology",ch:"Human physiology",diff:"Hard",text:"Assertion (A): ADH deficiency leads to production of large volumes of dilute urine.\nReason (R): ADH promotes water reabsorption in DCT and collecting duct of nephron.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. Without ADH, collecting duct is impermeable to water → large volumes of dilute urine (diabetes insipidus). R correctly explains A."},
+{id:"2-11",subj:"Physics",ch:"Wave optics",diff:"Hard",text:"In YDSE, if slit width is doubled (keeping separation same), the fringe pattern:",opts:["Fringe width doubles","Fringe width halves","Fringe width unchanged but intensity increases","Pattern disappears"],ans:2,exp:"Fringe width β = λD/d depends on slit SEPARATION (d), not slit WIDTH. Wider slits let more light through → more intensity, but fringe positions unchanged."},
+{id:"2-12",subj:"Chemistry",ch:"GOC",diff:"Hard",text:"Which of the following shows +M (mesomeric) effect?",opts:["-NO₂","-COOH","-OH","-CCl₃"],ans:2,exp:"-OH (hydroxyl) shows +M effect — lone pair on O donates into the ring via resonance, activating the ring. -NO₂ and -COOH show -M effect (withdraw electrons via resonance)."},
+{id:"2-13",subj:"Biology",ch:"Ecology",diff:"Hard",text:"Consider the following statements about ecological succession:\n1. Pioneer species modify the environment\n2. Primary succession starts on bare rock\n3. Secondary succession is faster than primary\n4. Climax community is the final stable stage\nWhich are correct?",opts:["All four","1, 2 and 3 only","1, 3 and 4 only","2, 3 and 4 only"],ans:0,exp:"All four statements are correct. Pioneer species (e.g., lichens) modify rock → soil formation. Primary succession on bare rock is very slow. Secondary succession has existing soil → faster. Climax = final stable community."},
+{id:"2-14",subj:"Physics",ch:"EMI",diff:"Hard",text:"A conducting rod of length L moves with velocity v perpendicular to a magnetic field B. The induced EMF is:",opts:["BLv","BL²v","BLv²","B²Lv"],ans:0,exp:"Motional EMF = BLv (when rod, velocity, and field are mutually perpendicular). This is derived from the Lorentz force on free electrons in the moving rod."},
+{id:"2-15",subj:"Chemistry",ch:"Solutions",diff:"Hard",text:"Van't Hoff factor (i) for 1% dissociated acetic acid in water is approximately:",opts:["1.01","1.5","2.0","0.99"],ans:0,exp:"CH₃COOH ⇌ CH₃COO⁻ + H⁺. For 1% dissociation (α=0.01), n=2: i = 1 + (2-1)×0.01 = 1.01."},
+{id:"2-16",subj:"Biology",ch:"Biotechnology",diff:"Hard",text:"Which of the following is used as a selectable marker in pBR322 plasmid?",opts:["lacZ gene","ampicillin and tetracycline resistance genes","ori sequence","rop gene"],ans:1,exp:"pBR322 has two antibiotic resistance genes: ampR and tetR. These serve as selectable markers to identify bacteria that have taken up the plasmid."},
+{id:"2-17",subj:"Physics",ch:"Semiconductors",diff:"Hard",text:"Which of the following logic gate outputs 1 only when both inputs are 0?",opts:["AND","OR","NOR","NAND"],ans:2,exp:"NOR gate: output=1 only when all inputs are 0. (NOR = NOT OR: OR gives 1 for any 1 input, so NOR gives 0 for any 1 input, 1 only for all-0)."},
+{id:"2-18",subj:"Chemistry",ch:"Coordination compounds",diff:"Hard",text:"Which of the following complexes shows geometrical isomerism?",opts:["[Pt(NH₃)₄]²⁺","[Co(en)₃]³⁺","[Pt(NH₃)₂Cl₂]","[Cr(NH₃)₆]³⁺"],ans:2,exp:"Square planar [Pt(NH₃)₂Cl₂] shows cis and trans isomers. [Pt(NH₃)₄]²⁺ and [Cr(NH₃)₆]³⁺ have identical ligands — no geometric isomers. [Co(en)₃]³⁺ shows optical isomerism only."},
+{id:"2-19",subj:"Biology",ch:"Human reproduction",diff:"Hard",text:"Which of the following statements about the placenta is INCORRECT?",opts:["It produces hCG","It is the site of exchange of nutrients and wastes","It produces progesterone in later stages of pregnancy","It is formed exclusively from foetal tissue"],ans:3,exp:"The placenta is formed from BOTH foetal tissue (chorion/trophoblast) and maternal tissue (decidua basalis of uterine wall). It is NOT exclusively foetal."},
+{id:"2-20",subj:"Physics",ch:"Current electricity",diff:"Hard",text:"In a Wheatstone bridge, P=10Ω, Q=20Ω, R=30Ω. For balance, S should be:",opts:["15 Ω","60 Ω","40 Ω","6 Ω"],ans:1,exp:"Balanced Wheatstone: P/Q = R/S → 10/20 = 30/S → S = 30×20/10 = 60 Ω."},
+{id:"2-21",subj:"Chemistry",ch:"Chemical kinetics",diff:"Hard",text:"The half-life of a first-order reaction is 20 minutes. What percentage of reactant remains after 60 minutes?",opts:["25%","12.5%","6.25%","50%"],ans:1,exp:"60 min = 3 half-lives. After each half-life, half remains: 100→50→25→12.5%. After 3 half-lives: 12.5% remains."},
+{id:"2-22",subj:"Biology",ch:"Cell biology",diff:"Hard",text:"Which of the following is NOT a function of the smooth endoplasmic reticulum (SER)?",opts:["Lipid synthesis","Detoxification of drugs","Steroid synthesis","Protein synthesis for export"],ans:3,exp:"Protein synthesis for export occurs on ROUGH ER (ribosomes attached). SER functions: lipid synthesis, steroid synthesis, detoxification (liver), Ca²⁺ storage."},
+{id:"2-23",subj:"Physics",ch:"Gravitation",diff:"Hard",text:"A satellite orbits Earth at height equal to Earth's radius (R). Its orbital velocity compared to a surface-level satellite is:",opts:["Same","Half","1/√2 times","√2 times"],ans:2,exp:"v = √(GM/(R+h)). At h=R: v = √(GM/2R). Surface satellite: v₀ = √(GM/R). Ratio = 1/√2."},
+{id:"2-24",subj:"Chemistry",ch:"Organic",diff:"Hard",text:"Which of the following undergoes Cannizzaro reaction?",opts:["CH₃CHO","CH₃CH₂CHO","HCHO","(CH₃)₂CHCHO"],ans:2,exp:"HCHO (formaldehyde) has NO α-hydrogen → undergoes Cannizzaro (disproportionation in NaOH). Others have α-H → prefer aldol condensation."},
+{id:"2-25",subj:"Biology",ch:"Plant growth",diff:"Hard",text:"Which of the following correctly describes the role of ethylene in plants?",opts:["Promotes cell elongation in stems","Promotes fruit ripening and abscission","Promotes cell division","Delays senescence of leaves"],ans:1,exp:"Ethylene (gaseous plant hormone): promotes fruit ripening, leaf/fruit/flower abscission, epinasty. It does not promote elongation (that's auxin/gibberellin)."},
+{id:"2-26",subj:"Physics",ch:"Thermodynamics",diff:"Hard",text:"For a process to be spontaneous at all temperatures, the conditions must be:",opts:["ΔH > 0, ΔS > 0","ΔH < 0, ΔS < 0","ΔH < 0, ΔS > 0","ΔH > 0, ΔS < 0"],ans:2,exp:"ΔG = ΔH - TΔS. For ΔG < 0 at all T: need ΔH < 0 and ΔS > 0. Then -TΔS is always negative, and ΔH is negative → ΔG always negative."},
+{id:"2-27",subj:"Chemistry",ch:"s-Block",diff:"Medium",text:"Which of the following is NOT an anomalous property of lithium?",opts:["Hardness greater than other alkali metals","Forms Li₂O (not Li₂O₂) on burning","Reacts with nitrogen to form Li₃N","Has the lowest ionization energy in group 1"],ans:3,exp:"Li has the HIGHEST ionization energy among alkali metals (smallest size, strongest nuclear attraction). Statements 1, 2, 3 are anomalous properties of Li."},
+{id:"2-28",subj:"Biology",ch:"Biodiversity",diff:"Medium",text:"The term 'biodiversity hotspot' was coined by:",opts:["EO Wilson","Norman Myers","Charles Darwin","Gaylord Nelson"],ans:1,exp:"Norman Myers coined the term 'biodiversity hotspot' in 1988. He identified 25 initial hotspots. EO Wilson is known for biodiversity conservation work."},
+{id:"2-29",subj:"Physics",ch:"SHM",diff:"Hard",text:"In SHM, when displacement is half of amplitude, ratio of kinetic energy to potential energy is:",opts:["1:3","3:1","1:1","2:1"],ans:1,exp:"KE = ½mω²(A²-x²); PE = ½mω²x². At x=A/2: KE = ½mω²(A²-A²/4) = ½mω²(3A²/4); PE = ½mω²(A²/4). Ratio KE/PE = 3."},
+{id:"2-30",subj:"Chemistry",ch:"Surface chemistry",diff:"Medium",text:"Which of the following is an example of emulsion?",opts:["Smoke","Fog","Milk","Pumice stone"],ans:2,exp:"Emulsion = liquid dispersed in liquid. Milk is an emulsion (fat droplets in water). Smoke = solid in gas (aerosol). Fog = liquid in gas (aerosol). Pumice = gas in solid (solid foam)."},
+],
+3: [
+{id:"3-1",subj:"Biology",ch:"Genetics",diff:"Hard",text:"Which of the following correctly represents all four bases in DNA?",opts:["Adenine, Guanine, Cytosine, Uracil","Adenine, Guanine, Cytosine, Thymine","Adenine, Guanine, Cytosine, Thiamine","Adenine, Guanine, Uracil, Thymine"],ans:1,exp:"DNA bases: A, G, C, T (thymine). RNA bases: A, G, C, U (uracil). Thymine is replaced by Uracil in RNA."},
+{id:"3-2",subj:"Physics",ch:"Electrostatics",diff:"Hard",text:"A parallel plate capacitor is charged and disconnected from the battery. If the distance between plates is doubled:",opts:["Capacitance doubles, voltage halves","Capacitance halves, voltage doubles","Charge doubles, voltage unchanged","Energy stored decreases"],ans:1,exp:"Q constant (disconnected). C = ε₀A/d → C halves when d doubles. V = Q/C → V doubles. Energy = Q²/2C → doubles (not decreases)."},
+{id:"3-3",subj:"Chemistry",ch:"GOC",diff:"Hard",text:"The correct order of acidity of carboxylic acids:\nI. HCOOH  II. CH₃COOH  III. ClCH₂COOH  IV. Cl₂CHCOOH",opts:["IV > III > I > II","I > II > III > IV","II > I > III > IV","IV > III > II > I"],ans:0,exp:"Electron-withdrawing Cl increases acidity. More Cl = more acidic. HCOOH more acidic than CH₃COOH. Order: Cl₂CHCOOH > ClCH₂COOH > HCOOH > CH₃COOH."},
+{id:"3-4",subj:"Biology",ch:"Human physiology",diff:"Hard",text:"The conducting portion of the respiratory system that does NOT participate in gas exchange is called the:",opts:["Respiratory zone","Dead space","Tidal volume zone","Alveolar zone"],ans:1,exp:"Anatomical dead space = conducting airways (trachea, bronchi, bronchioles) that conduct air but don't exchange gases. Volume ≈ 150 mL."},
+{id:"3-5",subj:"Physics",ch:"Modern physics",diff:"Hard",text:"In a nuclear reaction: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n. This is an example of:",opts:["Alpha decay","Nuclear fusion","Nuclear fission","Beta decay"],ans:2,exp:"Heavy nucleus (U-235) split into smaller nuclei (Ba + Kr) + neutrons + energy. This is nuclear fission — used in nuclear reactors and bombs."},
+{id:"3-6",subj:"Chemistry",ch:"Thermodynamics",diff:"Hard",text:"Enthalpy change (ΔH) for a reaction is -400 kJ/mol and entropy change (ΔS) = +200 J/mol·K. The reaction is spontaneous:",opts:["Only at high temperatures","Only at low temperatures","At all temperatures","Not spontaneous at any temperature"],ans:2,exp:"ΔG = ΔH - TΔS = -400000 - T(+200). Both terms are negative → ΔG is always negative → spontaneous at all temperatures."},
+{id:"3-7",subj:"Biology",ch:"Ecology",diff:"Hard",text:"In a lake ecosystem, blue-green algae (cyanobacteria) bloom leads to:\n1. Eutrophication\n2. Depletion of dissolved oxygen\n3. Death of fish\n4. Increased biodiversity",opts:["1, 2 and 3 only","All four","2, 3 and 4 only","1 and 4 only"],ans:0,exp:"Blue-green algae bloom → eutrophication (nutrient enrichment) → algal mat on surface blocks light → decomposition depletes O₂ → fish die. Biodiversity decreases (not increases)."},
+{id:"3-8",subj:"Physics",ch:"Alternating current",diff:"Hard",text:"At resonance in a series LCR circuit:",opts:["Impedance is maximum","Current is minimum","Power factor = 1 (unity)","Voltage across L and C are in phase"],ans:2,exp:"At resonance: XL = XC → Z = R (minimum). Current maximum. Power factor = cosφ = R/Z = R/R = 1. Voltages across L and C are equal and opposite (cancel out)."},
+{id:"3-9",subj:"Chemistry",ch:"Coordination compounds",diff:"Hard",text:"CFSE (Crystal Field Stabilisation Energy) is zero for which d-configuration?",opts:["d³","d⁵ (high spin)","d⁸","d¹"],ans:1,exp:"High spin d⁵: all 5 d-orbitals have 1 electron each. In octahedral field: 3 electrons in t₂g (-0.4Δ each) + 2 in eg (+0.6Δ each). CFSE = 3(-0.4) + 2(+0.6) = -1.2 + 1.2 = 0."},
+{id:"3-10",subj:"Biology",ch:"Biotechnology",diff:"Hard",text:"Agrobacterium tumefaciens is used in plant genetic engineering because:",opts:["It is a nitrogen-fixing bacterium","Its Ti plasmid can integrate T-DNA into plant genome","It produces insecticidal proteins","It fixes atmospheric carbon"],ans:1,exp:"A. tumefaciens harbours Ti (tumour-inducing) plasmid. The T-DNA segment integrates into plant nuclear genome — used as a natural vector for plant transformation."},
+{id:"3-11",subj:"Physics",ch:"Ray optics",diff:"Hard",text:"A concave mirror has focal length 15 cm. Object placed 30 cm in front. Image characteristics:",opts:["Virtual, magnified, erect","Real, same size, inverted at 30 cm","Virtual, diminished, erect","Real, magnified, inverted"],ans:1,exp:"1/v + 1/u = 1/f. u = -30, f = -15. 1/v = 1/f - 1/u = -1/15 + 1/30 = -1/30. v = -30 cm. m = -v/u = -(-30)/(-30) = -1. Real, inverted, same size."},
+{id:"3-12",subj:"Chemistry",ch:"d-block",diff:"Hard",text:"Which of the following shows the highest number of unpaired electrons in its ground state?",opts:["Fe²⁺ (d⁶)","Mn²⁺ (d⁵)","Co²⁺ (d⁷)","Ni²⁺ (d⁸)"],ans:1,exp:"High spin: Fe²⁺(d⁶) = 4 unpaired; Mn²⁺(d⁵) = 5 unpaired (all half-filled, maximum); Co²⁺(d⁷) = 3; Ni²⁺(d⁸) = 2. Mn²⁺ has most."},
+{id:"3-13",subj:"Biology",ch:"Molecular biology",diff:"Hard",text:"Okazaki fragments are formed on the:\n1. Leading strand\n2. Lagging strand\n3. Template read 5'→3'\n4. Template read 3'→5'",opts:["2 and 3 only","1 and 4 only","2 and 4 only","1 and 3 only"],ans:0,exp:"Okazaki fragments form on lagging strand. Lagging strand template is read 5'→3' (so synthesis goes 3'→5' relative to template, i.e., 5'→3' for new strand). Statements 2 and 3 correct."},
+{id:"3-14",subj:"Physics",ch:"Magnetism",diff:"Hard",text:"A charged particle moves in a uniform magnetic field. Which quantity remains constant?",opts:["Kinetic energy","Velocity direction","Linear momentum magnitude","Speed AND kinetic energy"],ans:3,exp:"Magnetic force is always perpendicular to velocity → does no work → KE constant → speed constant. Only direction of velocity changes (circular motion). KE = ½mv² remains constant."},
+{id:"3-15",subj:"Chemistry",ch:"Haloalkanes",diff:"Hard",text:"The product of the reaction of (R)-2-bromobutane with NaOH (SN2) will be:",opts:["(R)-2-butanol (retention)","(S)-2-butanol (inversion)","Racemic mixture","2-butene"],ans:1,exp:"SN2 proceeds with inversion of configuration (Walden inversion). Starting (R) configuration → product has (S) configuration. Nucleophile (OH⁻) attacks from back."},
+{id:"3-16",subj:"Biology",ch:"Plant reproduction",diff:"Hard",text:"The outer wall of pollen grain is called:",opts:["Intine","Exine","Perine","Tapetum"],ans:1,exp:"Pollen grain has two walls: outer exine (sporopollenin, highly resistant, fossilized) and inner intine (cellulose, pectin). Tapetum is the nutritive layer of anther that forms pollen grains."},
+{id:"3-17",subj:"Physics",ch:"Laws of motion",diff:"Hard",text:"A block of mass 3 kg on smooth surface is pulled by two forces: F₁ = 10 N (east) and F₂ = 6 N (west). Acceleration is:",opts:["4/3 m/s² east","16/3 m/s² east","4 m/s² east","2 m/s² east"],ans:0,exp:"Net force = 10 - 6 = 4 N (east). a = F/m = 4/3 m/s² east."},
+{id:"3-18",subj:"Chemistry",ch:"Organic amines",diff:"Hard",text:"Diazonium salt (C₆H₅N₂⁺Cl⁻) when treated with CuCN gives:",opts:["C₆H₅Cl","C₆H₅CN","C₆H₅NH₂","C₆H₅OH"],ans:1,exp:"Sandmeyer reaction: ArN₂⁺ + CuCN → ArCN + N₂. The diazonium group is replaced by CN to give benzonitrile (C₆H₅CN)."},
+{id:"3-19",subj:"Biology",ch:"Genetics",diff:"Hard",text:"In Drosophila, eye colour gene is X-linked. If red eye (X^R) is dominant over white (X^r), cross X^R X^r × X^r Y gives offspring:",opts:["All females red-eyed; all males red-eyed","Females: 1/2 red, 1/2 white; males: 1/2 red, 1/2 white","Females: all red; males: 1/2 red, 1/2 white","All females red; males: 1/2 red, 1/2 white"],ans:2,exp:"X^R X^r × X^r Y: daughters get X^r from father + X^R or X^r from mother → X^R X^r (red) or X^r X^r (white) = 1/2 each. Sons get Y from father + X^R or X^r → X^R Y (red) or X^r Y (white) = 1/2 each."},
+{id:"3-20",subj:"Physics",ch:"Waves",diff:"Hard",text:"Two sound waves have frequencies 512 Hz and 516 Hz. Number of beats per second is:",opts:["4","8","2","1028"],ans:0,exp:"Beats per second = |f₁ - f₂| = |512 - 516| = 4 beats/second."},
+{id:"3-21",subj:"Chemistry",ch:"Polymers",diff:"Medium",text:"Nylon-6,6 is formed by condensation polymerisation of:",opts:["Hexamethylenediamine + adipic acid","Caprolactam","Ethylene glycol + terephthalic acid","Vinyl chloride"],ans:0,exp:"Nylon-6,6: hexamethylenediamine (6C diamine) + adipic acid (6C diacid) → condensation polymer with peptide-like bonds, releasing water."},
+{id:"3-22",subj:"Biology",ch:"Human health",diff:"Medium",text:"Which of the following is a vector-borne disease?",opts:["Typhoid","Malaria","Cholera","Tuberculosis"],ans:1,exp:"Malaria is transmitted by female Anopheles mosquito (vector). Typhoid and cholera are water/food-borne. TB is airborne."},
+{id:"3-23",subj:"Physics",ch:"Optics",diff:"Hard",text:"Critical angle for glass-water interface (μ_glass = 1.5, μ_water = 1.33) is approximately:",opts:["62°","48°","28°","90°"],ans:0,exp:"sin(C) = μ_water/μ_glass = 1.33/1.5 = 0.887. C = sin⁻¹(0.887) ≈ 62°. TIR occurs for angles > 62° at this interface."},
+{id:"3-24",subj:"Chemistry",ch:"Chemical equilibrium",diff:"Hard",text:"At 700K, Kp = 1.3×10⁻² for 2SO₂ + O₂ ⇌ 2SO₃. The relation between Kp and Kc is:",opts:["Kp = Kc(RT)","Kp = Kc(RT)⁻¹","Kp = Kc(RT)⁻² ","Kp = Kc"],ans:1,exp:"Δn = 2 - (2+1) = -1. Kp = Kc(RT)^Δn = Kc(RT)⁻¹. Kp < Kc here since RT > 1."},
+{id:"3-25",subj:"Biology",ch:"Animal kingdom",diff:"Medium",text:"Which of the following is NOT a feature of phylum Chordata?",opts:["Notochord","Dorsal hollow nerve cord","Pharyngeal gill slits","Exoskeleton of chitin"],ans:3,exp:"Chitinous exoskeleton is a feature of Arthropoda. All chordates have: notochord, dorsal hollow nerve cord, pharyngeal gill slits (at some stage), post-anal tail."},
+{id:"3-26",subj:"Physics",ch:"Current electricity",diff:"Hard",text:"A galvanometer of resistance 100Ω gives full deflection for 1 mA. To convert it to a voltmeter reading 0-5 V, the resistance to be connected in series is:",opts:["4900 Ω","5000 Ω","4800 Ω","100 Ω"],ans:0,exp:"V = Ig(G + R). 5 = 0.001 × (100 + R). 5000 = 100 + R. R = 4900 Ω in series."},
+{id:"3-27",subj:"Chemistry",ch:"Amines",diff:"Hard",text:"Which of the following tests distinguishes a primary amine from secondary and tertiary amines?",opts:["Reaction with HCl","Hinsberg test","Litmus test","Reaction with aldehyde"],ans:1,exp:"Hinsberg test: primary amines react with benzenesulphonyl chloride → sulphonamide (soluble in NaOH). Secondary → insoluble sulphonamide. Tertiary → do not react."},
+{id:"3-28",subj:"Biology",ch:"Molecular biology",diff:"Hard",text:"The codon AUG codes for methionine. In the genetic code, AUG also serves as:",opts:["A stop codon in some organisms","The initiation codon for all proteins","A codon for isoleucine","A wobble codon"],ans:1,exp:"AUG is the universal start (initiation) codon in virtually all organisms. All proteins begin with Met (though it may be cleaved post-translationally). AUG in interior of mRNA codes for internal methionines."},
+{id:"3-29",subj:"Physics",ch:"SHM",diff:"Hard",text:"A simple pendulum has time period 2 s on Earth. On Moon (g_moon = g/6), time period is:",opts:["2 s","√12 s","12 s","2√6 s"],ans:3,exp:"T ∝ 1/√g. T_moon/T_earth = √(g_earth/g_moon) = √6. T_moon = 2√6 s."},
+{id:"3-30",subj:"Chemistry",ch:"Electrochemistry",diff:"Hard",text:"What is the EMF of a cell at 25°C when Q = Keq? (Use Nernst equation)",opts:["E = E°","E = 0","E = -E°","E = RT/nF"],ans:1,exp:"At equilibrium, Q = Keq and E = 0 (no net driving force). This is the definition of chemical equilibrium in electrochemical cells."},
+]};
+
+// Fill mocks 4-10 by sampling from existing questions
+for(let i=4;i<=10;i++){
+  const base1 = MOCK_Q[1] || [];
+  const base2 = MOCK_Q[2] || [];
+  const base3 = MOCK_Q[3] || [];
+  const all = [...base1,...base2,...base3];
+  // Shuffle and pick 30
+  const shuffled = all.slice().sort(()=>Math.random()-0.5);
+  MOCK_Q[i] = shuffled.slice(0,30).map((q,idx)=>({...q, id:`${i}-${idx+1}`}));
+}
+
+// ============================================================
+// MOCK TEST ENGINE — full exam interface
+// ============================================================
+
+let mockState = {
+  active: false,
+  mockId: null,
+  questions: [],
+  answers: {},   // qIndex -> chosen option index
+  flagged: {},   // qIndex -> bool
+  current: 0,
+  startTime: null,
+  timeLimit: 60 * 60, // 60 minutes for 30 questions
+  timerInterval: null,
+  submitted: false
+};
+
+function renderMocks() {
+  document.getElementById('mock-grid-container').innerHTML =
+    `<div class="mock-grid">${MOCK_PAPERS.map(m=>`
+      <div class="mock-card" id="mc-${m.id}" onclick="startMockTest(${m.id})">
+        <div class="mock-title">${m.title}</div>
+        <div class="mock-sub" style="margin-bottom:8px">${m.style}</div>
+        <div class="mock-scores" style="margin-bottom:10px">
+          <span class="badge b-vh">Topper: ${m.topper}/720</span>
+          <span class="badge b-hi">Cutoff: ~${m.cutoff}</span>
+        </div>
+        <button class="btn-start-mock" onclick="event.stopPropagation();startMockTest(${m.id})">
+          &#x25B6; Start Mock Test (30 Q)
+        </button>
+      </div>`).join('')}</div>`;
+}
+renderMocks();
+
+function startMockTest(id) {
+  const qs = MOCK_Q[id];
+  if(!qs || !qs.length){alert('Questions loading... try again.');return;}
+  mockState = {
+    active: true,
+    mockId: id,
+    questions: qs,
+    answers: {},
+    flagged: {},
+    current: 0,
+    startTime: Date.now(),
+    timeLimit: 60*60,
+    timerInterval: null,
+    submitted: false
+  };
+  document.getElementById('mock-grid-container').style.display='none';
+  document.getElementById('mock-detail-panel').innerHTML = buildExamUI();
+  renderCurrentQ();
+  renderPalette();
+  startTimer();
+}
+
+function buildExamUI() {
+  return `
+  <div id="exam-wrap">
+    <div id="exam-header">
+      <div id="exam-title-bar">
+        <div>
+          <div style="font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace">MOCK TEST ${mockState.mockId} — NEET 2026 SIMULATION</div>
+          <div style="font-size:16px;font-weight:700">${MOCK_PAPERS[mockState.mockId-1].title}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div id="timer-box">&#x23F1; <span id="timer-display">60:00</span></div>
+          <button class="btn-submit-exam" onclick="confirmSubmit()">Submit Test</button>
+          <button class="btn-sm" onclick="exitMock()">&#x2715; Exit</button>
+        </div>
+      </div>
+      <div id="exam-progress-bar"><div id="exam-progress-fill"></div></div>
+    </div>
+    <div id="exam-body">
+      <div id="exam-question-panel">
+        <div id="q-display"></div>
+      </div>
+      <div id="exam-sidebar">
+        <div id="palette-legend">
+          <div class="pal-leg"><span class="pal-dot answered"></span> Answered</div>
+          <div class="pal-leg"><span class="pal-dot flagged"></span> Flagged</div>
+          <div class="pal-leg"><span class="pal-dot not-visited"></span> Not Visited</div>
+        </div>
+        <div id="question-palette"></div>
+        <div style="padding:12px">
+          <button class="btn-submit-exam" style="width:100%" onclick="confirmSubmit()">Submit &amp; See Score</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderCurrentQ() {
+  const q = mockState.questions[mockState.current];
+  const total = mockState.questions.length;
+  const answered = Object.keys(mockState.answers).length;
+  
+  // Update progress
+  document.getElementById('exam-progress-fill').style.width = ((mockState.current+1)/total*100)+'%';
+
+  const keys = ['A','B','C','D'];
+  const chosen = mockState.answers[mockState.current];
+  const isFlagged = mockState.flagged[mockState.current];
+
+  const optsHtml = q.opts.map((o,i)=>`
+    <div class="exam-opt ${chosen===i?'exam-opt-selected':''}" onclick="selectAnswer(${i})">
+      <span class="exam-opt-key">${keys[i]}</span>
+      <span>${o}</span>
+    </div>`).join('');
+
+  const subjColor = q.subj==='Physics'?'var(--phy)':q.subj==='Chemistry'?'var(--chem)':'var(--bio)';
+  const diffColor = q.diff==='Easy'?'var(--easy)':q.diff==='Medium'?'var(--accent)':'var(--accent3)';
+
+  document.getElementById('q-display').innerHTML = `
+    <div class="exam-q-meta">
+      <span style="font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace">Q ${mockState.current+1} of ${total}</span>
+      <span style="font-size:11px;padding:3px 10px;border-radius:12px;background:${subjColor}22;color:${subjColor};border:1px solid ${subjColor}44;font-family:'IBM Plex Mono',monospace">${q.subj}</span>
+      <span style="font-size:11px;padding:3px 10px;border-radius:12px;background:${diffColor}22;color:${diffColor};border:1px solid ${diffColor}44;font-family:'IBM Plex Mono',monospace">${q.diff}</span>
+      <span style="font-size:12px;color:var(--muted)">${q.ch}</span>
+    </div>
+    <div class="exam-q-text">${q.text}</div>
+    <div class="exam-opts">${optsHtml}</div>
+    <div class="exam-nav-row">
+      <button class="btn-sm" onclick="prevQ()" ${mockState.current===0?'disabled':''}>&#8592; Previous</button>
+      <button class="btn-flag ${isFlagged?'btn-flag-active':''}" onclick="toggleFlag()">
+        ${isFlagged?'&#x1F6A9; Flagged':'&#x1F3F3; Flag for review'}
+      </button>
+      <button class="btn-clear" onclick="clearAnswer()" ${chosen===undefined?'disabled':''}>Clear</button>
+      <button class="btn-sm" onclick="nextQ()" ${mockState.current===total-1?'disabled':''}>Next &#8594;</button>
+    </div>`;
+}
+
+function selectAnswer(i) {
+  if(mockState.submitted) return;
+  mockState.answers[mockState.current] = i;
+  renderCurrentQ();
+  renderPalette();
+}
+
+function clearAnswer() {
+  delete mockState.answers[mockState.current];
+  renderCurrentQ();
+  renderPalette();
+}
+
+function toggleFlag() {
+  mockState.flagged[mockState.current] = !mockState.flagged[mockState.current];
+  renderCurrentQ();
+  renderPalette();
+}
+
+function prevQ() {
+  if(mockState.current > 0){mockState.current--;renderCurrentQ();renderPalette();}
+}
+function nextQ() {
+  if(mockState.current < mockState.questions.length-1){mockState.current++;renderCurrentQ();renderPalette();}
+}
+function goToQ(i) {
+  mockState.current = i;
+  renderCurrentQ();
+  renderPalette();
+}
+
+function renderPalette() {
+  const qs = mockState.questions;
+  let html = '';
+  for(let i=0;i<qs.length;i++){
+    const answered = mockState.answers[i] !== undefined;
+    const flagged = mockState.flagged[i];
+    const active = i === mockState.current;
+    let cls = 'pal-btn';
+    if(active) cls += ' pal-active';
+    else if(flagged) cls += ' pal-flagged';
+    else if(answered) cls += ' pal-answered';
+    else cls += ' pal-unanswered';
+    html += `<button class="${cls}" onclick="goToQ(${i})">${i+1}</button>`;
+  }
+  document.getElementById('question-palette').innerHTML = `<div class="palette-grid">${html}</div>`;
+}
+
+function startTimer() {
+  mockState.timerInterval = setInterval(()=>{
+    if(mockState.submitted){clearInterval(mockState.timerInterval);return;}
+    const elapsed = Math.floor((Date.now()-mockState.startTime)/1000);
+    const remaining = Math.max(0, mockState.timeLimit - elapsed);
+    const m = Math.floor(remaining/60).toString().padStart(2,'0');
+    const s = (remaining%60).toString().padStart(2,'0');
+    const el = document.getElementById('timer-display');
+    if(el) el.textContent = `${m}:${s}`;
+    const box = document.getElementById('timer-box');
+    if(box){
+      if(remaining < 300) box.style.color='var(--accent3)'; // red under 5 min
+      else if(remaining < 600) box.style.color='var(--accent)'; // yellow under 10 min
+    }
+    if(remaining === 0) submitMock();
+  }, 1000);
+}
+
+function confirmSubmit() {
+  const answered = Object.keys(mockState.answers).length;
+  const total = mockState.questions.length;
+  const unanswered = total - answered;
+  if(unanswered > 0 && !confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+  submitMock();
+}
+
+function submitMock() {
+  if(mockState.submitted) return;
+  mockState.submitted = true;
+  clearInterval(mockState.timerInterval);
+  
+  const qs = mockState.questions;
+  let correct=0, wrong=0, skipped=0;
+  const results = qs.map((q,i)=>{
+    const chosen = mockState.answers[i];
+    if(chosen === undefined){skipped++;return{...q,chosen:undefined,status:'skipped'};}
+    if(chosen === q.ans){correct++;return{...q,chosen,status:'correct'};}
+    wrong++;return{...q,chosen,status:'wrong'};
+  });
+
+  const score = correct*4 - wrong*1;
+  const totalTime = Math.floor((Date.now()-mockState.startTime)/1000);
+  const tMin = Math.floor(totalTime/60), tSec = totalTime%60;
+  
+  const subjectStats = {};
+  results.forEach(r=>{
+    if(!subjectStats[r.subj]) subjectStats[r.subj]={correct:0,wrong:0,skipped:0,total:0};
+    subjectStats[r.subj][r.status]++;
+    subjectStats[r.subj].total++;
+  });
+
+  const pct = (score/120*100).toFixed(1); // 30Q × 4 = 120 max
+  const scoreColor = score>=96?'var(--accent2)':score>=72?'var(--accent)':'var(--accent3)';
+
+  let subjHtml = Object.entries(subjectStats).map(([s,st])=>`
+    <tr>
+      <td><span class="badge ${s==='Physics'?'b-phy':s==='Chemistry'?'b-chem':'b-bio'}">${s}</span></td>
+      <td style="color:var(--accent2)">${st.correct}</td>
+      <td style="color:var(--accent3)">${st.wrong}</td>
+      <td style="color:var(--muted)">${st.skipped}</td>
+      <td style="color:var(--muted)">${st.total}</td>
+    </tr>`).join('');
+
+  let reviewHtml = results.map((r,i)=>{
+    const keys=['A','B','C','D'];
+    const statusIcon = r.status==='correct'?'&#x2705;':r.status==='wrong'?'&#x274C;':'&#x23F8;&#xFE0F;';
+    const chosenText = r.chosen!==undefined ? `Your answer: <strong style="color:${r.status==='correct'?'var(--accent2)':'var(--accent3)'}">${keys[r.chosen]}) ${r.opts[r.chosen]}</strong>` : `<span style="color:var(--muted)">Not attempted</span>`;
+    return `<div class="review-card">
+      <div class="review-head">
+        <span class="review-num">${statusIcon} Q${i+1}</span>
+        <span class="badge ${r.subj==='Physics'?'b-phy':r.subj==='Chemistry'?'b-chem':'b-bio'}">${r.subj}</span>
+        <span class="ch-tag">${r.ch}</span>
+      </div>
+      <div class="review-q">${r.text}</div>
+      <div class="review-ans">
+        ${chosenText}
+        ${r.status!=='correct'?`<br>Correct answer: <strong style="color:var(--accent2)">${keys[r.ans]}) ${r.opts[r.ans]}</strong>`:''}
+      </div>
+      <div class="review-exp">&#x1F4A1; ${r.exp}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('exam-wrap').innerHTML = `
+    <div id="result-wrap">
+      <div id="result-header">
+        <div>
+          <div style="font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-bottom:4px">MOCK ${mockState.mockId} — TEST COMPLETED</div>
+          <h2 style="font-size:22px">${MOCK_PAPERS[mockState.mockId-1].title}</h2>
+        </div>
+        <button class="btn-sm" onclick="exitMock()">&#x2190; Back to Mocks</button>
+      </div>
+      <div id="score-banner">
+        <div class="score-big" style="color:${scoreColor}">${score}</div>
+        <div style="font-size:14px;color:var(--muted);margin-top:4px">out of 120 marks &nbsp;|&nbsp; ${pct}%</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Time: ${tMin}m ${tSec}s &nbsp;|&nbsp; &#x2705; ${correct} correct &nbsp;|&nbsp; &#x274C; ${wrong} wrong &nbsp;|&nbsp; &#x23F8;&#xFE0F; ${skipped} skipped</div>
+      </div>
+      <div id="result-stats">
+        <div class="card" style="margin-bottom:1rem">
+          <div class="card-title">&#x1F4CA; Subject-wise Breakdown</div>
+          <table>
+            <thead><tr><th>Subject</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Total</th></tr></thead>
+            <tbody>${subjHtml}</tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">&#x1F4DD; Detailed Review — All Questions</div>
+          <div id="review-list">${reviewHtml}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function exitMock() {
+  if(mockState.timerInterval) clearInterval(mockState.timerInterval);
+  mockState = {active:false,mockId:null,questions:[],answers:{},flagged:{},current:0,startTime:null,timeLimit:3600,timerInterval:null,submitted:false};
+  document.getElementById('mock-grid-container').style.display='';
+  document.getElementById('mock-detail-panel').innerHTML='';
 }
 
 </script>
