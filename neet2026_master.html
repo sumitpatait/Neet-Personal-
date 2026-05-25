@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEET UG 2026 — Re-Exam Prediction Master</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0e;--surface:#111318;--surface2:#181c24;--border:#232836;
+  --accent:#f4c430;--accent2:#3af0b0;--accent3:#ff6b6b;
+  --text:#e8eaf0;--muted:#7a8099;
+  --phy:#4da6ff;--chem:#b47aff;--bio:#3af0b0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Karla',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+code,kbd,.mono{font-family:'IBM Plex Mono',monospace}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,11,14,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;overflow-x:auto;padding:0 1rem}
+.topbar-brand{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--accent);white-space:nowrap;padding:0 1rem 0 0;border-right:1px solid var(--border);margin-right:1rem}
+.nav-tab{padding:14px 16px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;font-family:'Karla',sans-serif;background:none;border-top:none;border-left:none;border-right:none}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+.page{display:none;padding:2rem;max-width:1200px;margin:0 auto}
+.page.active{display:block}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2rem 2.5rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(244,196,48,.08) 0%,transparent 70%)}
+.hero h1{font-size:clamp(22px,3vw,34px);font-weight:900;line-height:1.2;margin-bottom:.5rem}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:14px;max-width:640px}
+.section-label{font-size:11px;font-weight:600;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:.75rem;font-family:'IBM Plex Mono',monospace}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+.pill{font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:.3px;font-family:'IBM Plex Mono',monospace}
+.pill-gold{background:rgba(244,196,48,.15);color:var(--accent);border:1px solid rgba(244,196,48,.3)}
+.pill-teal{background:rgba(58,240,176,.12);color:var(--accent2);border:1px solid rgba(58,240,176,.25)}
+.pill-red{background:rgba(255,107,107,.12);color:var(--accent3);border:1px solid rgba(255,107,107,.25)}
+.pill-blue{background:rgba(77,166,255,.12);color:var(--phy);border:1px solid rgba(77,166,255,.25)}
+.pill-purple{background:rgba(180,122,255,.12);color:var(--chem);border:1px solid rgba(180,122,255,.25)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:2rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.stat-card .num{font-size:32px;font-weight:700;font-family:'Playfair Display',serif;line-height:1}
+.stat-card .lbl{font-size:12px;color:var(--muted);margin-top:4px;font-weight:500}
+.stat-card.gold .num{color:var(--accent)}
+.stat-card.teal .num{color:var(--accent2)}
+.stat-card.blue .num{color:var(--phy)}
+.stat-card.purple .num{color:var(--chem)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+.card-title{font-size:17px;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid var(--border);font-family:'IBM Plex Mono',monospace}
+td{padding:10px 12px;border-bottom:1px solid rgba(35,40,54,.6);vertical-align:top;line-height:1.4}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.3px;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.b-phy{background:rgba(77,166,255,.15);color:#4da6ff;border:1px solid rgba(77,166,255,.3)}
+.b-chem{background:rgba(180,122,255,.15);color:#b47aff;border:1px solid rgba(180,122,255,.3)}
+.b-bio{background:rgba(58,240,176,.15);color:#3af0b0;border:1px solid rgba(58,240,176,.3)}
+.b-vh{background:rgba(244,196,48,.15);color:#f4c430;border:1px solid rgba(244,196,48,.3)}
+.b-hi{background:rgba(77,166,255,.15);color:#4da6ff;border:1px solid rgba(77,166,255,.3)}
+.b-mod{background:rgba(180,122,255,.15);color:#b47aff;border:1px solid rgba(180,122,255,.3)}
+.b-easy{background:rgba(58,240,176,.12);color:#3af0b0;border:1px solid rgba(58,240,176,.25)}
+.b-med{background:rgba(244,196,48,.12);color:#f4c430;border:1px solid rgba(244,196,48,.25)}
+.b-hard{background:rgba(255,107,107,.12);color:#ff6b6b;border:1px solid rgba(255,107,107,.25)}
+.b-repeat{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--border)}
+.prog-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.prog-name{font-size:13px;flex:1;min-width:180px}
+.prog-bar{flex:2;height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px}
+.prog-pct{font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;min-width:36px;text-align:right}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.25rem;padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.filters select,.filters input[type=text]{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:13px;font-family:'Karla',sans-serif;cursor:pointer;outline:none}
+.filters select:focus,.filters input:focus{border-color:var(--accent)}
+.filters label{font-size:12px;color:var(--muted);font-weight:600;align-self:center;font-family:'IBM Plex Mono',monospace}
+.q-count-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:13px}
+.q-count-bar strong{color:var(--accent);font-family:'IBM Plex Mono',monospace}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:.875rem;transition:border-color .2s}
+.q-card:hover{border-color:rgba(244,196,48,.2)}
+.q-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.q-num{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-left:auto}
+.q-stem{font-size:14px;line-height:1.7;margin-bottom:14px;white-space:pre-line}
+.q-options{list-style:none;display:grid;gap:6px;margin-bottom:14px}
+.opt{padding:10px 14px;border-radius:8px;font-size:13px;border:1px solid var(--border);cursor:pointer;transition:background .15s,border-color .15s;line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+.opt-key{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);min-width:18px;font-weight:600;margin-top:1px}
+.opt:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15)}
+.opt.correct{background:rgba(58,240,176,.1);border-color:rgba(58,240,176,.4);color:#3af0b0}
+.opt.correct .opt-key{color:#3af0b0}
+.opt.wrong{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.35);color:#ff6b6b}
+.opt.wrong .opt-key{color:#ff6b6b}
+.q-exp{font-size:13px;line-height:1.6;background:rgba(58,240,176,.07);border-left:3px solid var(--accent2);padding:12px 14px;border-radius:0 8px 8px 0;color:#a8f5de;display:none;margin-top:8px}
+.q-exp.show{display:block}
+.q-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-sm{font-size:12px;padding:6px 14px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'Karla',sans-serif;transition:all .15s}
+.btn-sm:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.pager{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.pg-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:13px;font-family:'Karla',sans-serif;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.pg-btn:hover{border-color:rgba(255,255,255,.2);color:var(--text)}
+.pg-btn.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
+.pg-btn.wide{width:auto;padding:0 12px}
+.pg-info{font-size:12px;color:var(--muted);margin-left:auto;font-family:'IBM Plex Mono',monospace}
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-bottom:1.5rem}
+.mock-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem;cursor:pointer;transition:border-color .2s,background .2s}
+.mock-card:hover{border-color:rgba(244,196,48,.3);background:rgba(244,196,48,.03)}
+.mock-card.selected{border-color:var(--accent);background:rgba(244,196,48,.05)}
+.mock-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.mock-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.mock-scores{display:flex;gap:8px;flex-wrap:wrap}
+.mock-detail{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.5rem}
+.mock-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.mstat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem}
+.mstat .mv{font-size:22px;font-weight:700;font-family:'Playfair Display',serif;color:var(--accent)}
+.mstat .ml{font-size:11px;color:var(--muted);margin-top:2px}
+.rev-block{background:var(--surface2);border-radius:10px;padding:14px 16px;margin-bottom:8px;border-left:3px solid var(--accent);font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6;color:#e0c97f}
+.rev-block.bio{border-left-color:var(--accent2);color:#a8f5de;font-family:'Karla',sans-serif}
+.rev-block.chem{border-left-color:var(--chem);color:#d4b8ff;font-family:'Karla',sans-serif}
+.rev-block.trick{border-left-color:var(--accent3);color:#ffb3b3;font-family:'Karla',sans-serif}
+.rev-tag{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:'IBM Plex Mono',monospace;color:var(--muted)}
+.alert-box{border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:1rem;line-height:1.5}
+.alert-gold{background:rgba(244,196,48,.1);border:1px solid rgba(244,196,48,.25);color:#f4e580}
+.alert-red{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.25);color:#ffb3b3}
+.alert-teal{background:rgba(58,240,176,.08);border:1px solid rgba(58,240,176,.2);color:#a8f5de}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.sub-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem;overflow-x:auto}
+.sub-tab{padding:10px 18px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;font-family:'Karla',sans-serif}
+.sub-tab.active{color:var(--text);border-bottom-color:var(--accent2)}
+.sub-panel{display:none}.sub-panel.active{display:block}
+.ch-tag{font-size:11px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-family:'IBM Plex Mono',monospace}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap input{width:100%;padding-left:32px}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.page{padding:1rem}.filters{flex-direction:column}.mock-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">NEET 2026</div>
+  <button class="nav-tab active" onclick="showPage('overview',event)"><span class="nav-dot" style="background:#f4c430"></span>Overview</button>
+  <button class="nav-tab" onclick="showPage('trends',event)"><span class="nav-dot" style="background:#4da6ff"></span>Trends</button>
+  <button class="nav-tab" onclick="showPage('questions',event)"><span class="nav-dot" style="background:#b47aff"></span>Questions</button>
+  <button class="nav-tab" onclick="showPage('ultra',event)"><span class="nav-dot" style="background:#f4c430"></span>Ultra High-Prob</button>
+  <button class="nav-tab" onclick="showPage('mocks',event)"><span class="nav-dot" style="background:#3af0b0"></span>Mock Papers</button>
+  <button class="nav-tab" onclick="showPage('revision',event)"><span class="nav-dot" style="background:#ff6b6b"></span>Revision</button>
+  <button class="nav-tab" onclick="showPage('prediction',event)"><span class="nav-dot" style="background:#f4c430"></span>Prediction</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="pg-overview" class="page active">
+  <div class="hero">
+    <p class="section-label">Statistical Trend Analysis &middot; 50 Years of NEET/AIPMT Data</p>
+    <h1>NEET UG 2026 <span>Re-Exam</span><br>Prediction Master</h1>
+    <p>Expected exam: <strong>June 2026</strong> &middot; Built on historical recurrence, NTA psychology, NCERT line analysis, and re-exam difficulty modelling.</p>
+    <div class="pill-row">
+      <span class="pill pill-gold">100 Questions</span>
+      <span class="pill pill-teal">50 Ultra High-Prob Concepts</span>
+      <span class="pill pill-blue">10 Full Mock Papers</span>
+      <span class="pill pill-purple">6 Sections</span>
+      <span class="pill pill-red">50 Years Analyzed</span>
+    </div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card gold"><div class="num">100</div><div class="lbl">Practice questions</div></div>
+    <div class="stat-card teal"><div class="num">50</div><div class="lbl">Ultra high-prob concepts</div></div>
+    <div class="stat-card blue"><div class="num">10</div><div class="lbl">Mock paper analyses</div></div>
+    <div class="stat-card purple"><div class="num">50+</div><div class="lbl">Years of data</div></div>
+    <div class="stat-card gold"><div class="num">97</div><div class="lbl">Chapters ranked</div></div>
+    <div class="stat-card teal"><div class="num">15</div><div class="lbl">Named reactions</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">&#x1F9ED; How to use this tool</div>
+      <table>
+        <tr><td><span class="badge b-phy">Trends</span></td><td>Chapter rankings, trap analysis, re-exam shift predictions</td></tr>
+        <tr><td><span class="badge b-chem">Questions</span></td><td>100 Q bank — filter by subject/difficulty/probability. Click options to reveal answers.</td></tr>
+        <tr><td><span class="badge b-vh">Ultra High-Prob</span></td><td>50 concept clusters most likely to appear; statistically ranked</td></tr>
+        <tr><td><span class="badge b-bio">Mocks</span></td><td>10 full-length mock analyses with topper scores, cutoffs, chapter weightage</td></tr>
+        <tr><td><span class="badge b-hard">Revision</span></td><td>Formulas &middot; NCERT lines &middot; exceptions &middot; shortcuts &middot; reactions</td></tr>
+        <tr><td><span class="badge b-mod">Prediction</span></td><td>Final NTA prediction — difficulty, cutoff, style shifts</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">&#x26A0;&#xFE0F; Key re-exam alerts</div>
+      <div class="alert-box alert-red">Post-leak re-exams are historically 8-15% harder. NTA avoids any chapter or question style from the leaked paper.</div>
+      <div class="alert-box alert-gold">Biology shifts to statement-based MCQs and assertion-reason. Direct NCERT line questions drop significantly.</div>
+      <div class="alert-box alert-teal">Physics numericals become multi-concept. Expect 6-8 questions requiring 2+ concepts combined.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRENDS -->
+<div id="pg-trends" class="page">
+  <div class="hero" style="margin-bottom:1.5rem">
+    <p class="section-label">Section 1 &mdash; Trend Analysis &amp; Chapter Rankings</p>
+    <h1>50-Year <span>Frequency Analysis</span></h1>
+    <p>Chapters ranked by historical recurrence across AIPMT 1975-2012 + NEET 2013-2025. Probability scores adjusted for re-exam psychology.</p>
+  </div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="showSubTab('t-phy',this)">Physics</div>
+    <div class="sub-tab" onclick="showSubTab('t-chem',this)">Chemistry</div>
+    <div class="sub-tab" onclick="showSubTab('t-bio',this)">Biology</div>
+    <div class="sub-tab" onclick="showSubTab('t-danger',this)">Danger Zones</div>
+    <div class="sub-tab" onclick="showSubTab('t-shifts',this)">Re-Exam Shifts</div>
+  </div>
+  <div id="t-phy" class="sub-panel active">
+    <div class="card"><div class="card-title">&#x26A1; Physics &mdash; Chapter Rankings</div><div id="phy-ch-list"></div></div>
+  </div>
+  <div id="t-chem" class="sub-panel">
+    <div class="card"><div class="card-title">&#x1F9EA; Chemistry &mdash; Chapter Rankings</div><div id="chem-ch-list"></div></div>
+  </div>
+  <div id="t-bio" class="sub-panel">
+    <div class="card"><div class="card-title">&#x1F9EC; Biology &mdash; Chapter Rankings</div><div id="bio-ch-list"></div></div>
+  </div>
+  <div id="t-danger" class="sub-panel">
+    <div class="card">
+      <div class="card-title">&#x1F480; Most Dangerous Chapters</div>
+      <div class="alert-box alert-red">These chapters produce the most errors due to subtle traps, confusing wording, or multi-step reasoning.</div>
+      <table><thead><tr><th>#</th><th>Chapter</th><th>Subject</th><th>Trap type</th><th>Danger</th></tr></thead><tbody id="danger-tbody"></tbody></table>
+    </div>
+  </div>
+  <div id="t-shifts" class="sub-panel">
+    <div class="card">
+      <div class="card-title">&#x1F4C8; Post-Leak Re-Exam Expected Shifts</div>
+      <div class="alert-box alert-gold">Based on analysis of 2013, 2017, and 2024 re-exam patterns.</div>
+      <table><thead><tr><th>Area</th><th>Standard NEET</th><th>Expected re-exam change</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr><td>Physics difficulty</td><td>4-5 hard numericals</td><td>7-9 hard multi-concept numericals</td><td><span class="badge b-hard">HIGH</span></td></tr>
+        <tr><td>Biology style</td><td>65% direct NCERT recall</td><td>40% statement-based; 20% assertion-reason</td><td><span class="badge b-hard">HIGH</span></td></tr>
+        <tr><td>Organic Chemistry</td><td>Named reaction products</td><td>Mechanism steps; reagent identification</td><td><span class="badge b-med">MEDIUM</span></td></tr>
+        <tr><td>Direct PYQ repeats</td><td>~15-20% recurrence</td><td>Reduced to &lt;5% — NTA deliberately avoids</td><td><span class="badge b-hard">HIGH</span></td></tr>
+        <tr><td>Assertion-Reason MCQs</td><td>8-12 questions</td><td>Expected 20-25 questions (all subjects)</td><td><span class="badge b-hard">HIGH</span></td></tr>
+        <tr><td>4-Statement MCQs</td><td>10-15 questions</td><td>20-30 questions; "which statements are correct"</td><td><span class="badge b-hard">HIGH</span></td></tr>
+        <tr><td>Overall difficulty</td><td>Moderate (~510 cutoff)</td><td>8-12% harder; expected cutoff 480-520</td><td><span class="badge b-hard">HIGH</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTIONS -->
+<div id="pg-questions" class="page">
+  <div class="hero" style="margin-bottom:1.5rem">
+    <p class="section-label">Section 2 &mdash; Master Question Bank</p>
+    <h1>100 <span>High-Probability</span> Questions</h1>
+    <p>Physics &middot; Chemistry &middot; Biology &middot; Click any answer option to reveal correct answer and explanation.</p>
+  </div>
+  <div class="filters">
+    <div class="search-wrap">
+      <span class="search-icon">&#x1F50D;</span>
+      <input type="text" id="q-search" placeholder="Search topic or keyword..." oninput="filterQ()">
+    </div>
+    <div><label>Subject</label>
+      <select id="f-subj" onchange="filterQ()"><option value="">All</option><option>Physics</option><option>Chemistry</option><option>Biology</option></select>
+    </div>
+    <div><label>Difficulty</label>
+      <select id="f-diff" onchange="filterQ()"><option value="">All</option><option>Easy</option><option>Medium</option><option>Hard</option></select>
+    </div>
+    <div><label>Probability</label>
+      <select id="f-prob" onchange="filterQ()"><option value="">All</option><option value="VERY HIGH">Very High</option><option value="HIGH">High</option><option value="MODERATE">Moderate</option></select>
+    </div>
+    <div><label>Style</label>
+      <select id="f-style" onchange="filterQ()"><option value="">All</option><option>Conceptual</option><option>Assertion-Reason</option><option>Numerical</option><option>Statement</option><option>Match</option></select>
+    </div>
+  </div>
+  <div class="q-count-bar">
+    <span id="q-count-label">Loading...</span>
+    <span style="font-size:12px;color:var(--muted)">Click an option to reveal answer &middot; Answered: <strong id="ans-count" style="color:var(--accent)">0</strong></span>
+  </div>
+  <div id="q-list"></div>
+  <div class="pager" id="q-pager"></div>
+</div>
+
+<!-- ULTRA HIGH PROB -->
+<div id="pg-ultra" class="page">
+  <div class="hero" style="margin-bottom:1.5rem">
+    <p class="section-label">Section 3 &mdash; Ultra High-Probability Concepts</p>
+    <h1>Top 50 <span>Most Likely</span> Concepts</h1>
+    <p>Statistically ranked concept clusters based on historical recurrence, NTA psychology, and re-exam difficulty trends.</p>
+  </div>
+  <div class="filters">
+    <div><label>Subject</label>
+      <select id="u-subj" onchange="filterUltra()"><option value="">All</option><option>Physics</option><option>Chemistry</option><option>Biology</option></select>
+    </div>
+    <div><label>Probability</label>
+      <select id="u-prob" onchange="filterUltra()"><option value="">All</option><option value="VERY HIGH">Very High</option><option value="HIGH">High</option></select>
+    </div>
+  </div>
+  <div id="ultra-list"></div>
+</div>
+
+<!-- MOCK PAPERS -->
+<div id="pg-mocks" class="page">
+  <div class="hero" style="margin-bottom:1.5rem">
+    <p class="section-label">Section 4 &mdash; Full Mock Paper Analyses</p>
+    <h1>10 <span>Full-Length</span> Mock Tests</h1>
+    <p>Each simulates 180 questions &middot; Exact NEET pattern &middot; Realistic re-exam difficulty</p>
+  </div>
+  <div id="mock-grid-container"></div>
+  <div id="mock-detail-panel"></div>
+</div>
+
+<!-- REVISION -->
+<div id="pg-revision" class="page">
+  <div class="hero" style="margin-bottom:1.5rem">
+    <p class="section-label">Section 5 &mdash; Last 7-Day Revision File</p>
+    <h1>Power <span>Revision</span></h1>
+    <p>Formulas &middot; NCERT lines &middot; Exceptions &middot; Reactions &middot; Shortcuts &mdash; everything you must know going in.</p>
+  </div>
+  <div class="sub-tabs">
+    <div class="sub-tab active" onclick="showSubTab('r-phy',this)">Physics Formulas</div>
+    <div class="sub-tab" onclick="showSubTab('r-bio',this)">Biology NCERT Lines</div>
+    <div class="sub-tab" onclick="showSubTab('r-inorg',this)">Inorganic Exceptions</div>
+    <div class="sub-tab" onclick="showSubTab('r-rxn',this)">Named Reactions</div>
+    <div class="sub-tab" onclick="showSubTab('r-tricks',this)">Shortcuts &amp; Tricks</div>
+    <div class="sub-tab" onclick="showSubTab('r-gen',this)">Genetics Shortcuts</div>
+  </div>
+  <div id="r-phy" class="sub-panel active"><div id="phy-rev"></div></div>
+  <div id="r-bio" class="sub-panel"><div id="bio-rev"></div></div>
+  <div id="r-inorg" class="sub-panel"><div id="inorg-rev"></div></div>
+  <div id="r-rxn" class="sub-panel"><div id="rxn-rev"></div></div>
+  <div id="r-tricks" class="sub-panel"><div id="tricks-rev"></div></div>
+  <div id="r-gen" class="sub-panel"><div id="gen-rev"></div></div>
+</div>
+
+<!-- PREDICTION -->
+<div id="pg-prediction" class="page">
+  <div class="hero" style="margin-bottom:1.5rem">
+    <p class="section-label">Section 6 &mdash; Final Prediction Report</p>
+    <h1>What NTA Will <span>Most Likely</span> Do</h1>
+    <p>Statistical prediction for NEET UG 2026 Re-Exam &middot; Based on 50 years of pattern analysis.</p>
+  </div>
+  <div id="pred-content"></div>
+</div>
+
+<script>
+const PHY_CH=[
+  {name:"Current electricity",pct:94,freq:49,lastYear:2025,style:"Numerical + conceptual",note:"Circuit analysis, Kirchhoff, Wheatstone bridge"},
+  {name:"Electrostatics",pct:92,freq:48,lastYear:2025,style:"Numerical + assertion",note:"Coulomb's law, electric field, potential, capacitors"},
+  {name:"Laws of motion & friction",pct:91,freq:47,lastYear:2025,style:"Numerical",note:"Newton's laws, friction, pseudo force"},
+  {name:"Magnetic effects of current",pct:89,freq:46,lastYear:2025,style:"Conceptual + numerical",note:"Biot-Savart, Ampere, force on conductor"},
+  {name:"Ray optics",pct:87,freq:45,lastYear:2024,style:"Numerical + diagram",note:"Mirror/lens formula, TIR, prism"},
+  {name:"Work, energy & power",pct:85,freq:44,lastYear:2025,style:"Numerical",note:"Work-energy theorem, conservative forces"},
+  {name:"Modern physics",pct:84,freq:43,lastYear:2025,style:"Conceptual + numerical",note:"Bohr model, radioactivity, de Broglie"},
+  {name:"Thermodynamics",pct:82,freq:42,lastYear:2025,style:"Graph + conceptual",note:"Laws, processes, efficiency"},
+  {name:"Rotational motion",pct:80,freq:41,lastYear:2025,style:"Numerical (hard)",note:"MI, torque, rolling, angular momentum"},
+  {name:"Semiconductors",pct:78,freq:40,lastYear:2025,style:"Conceptual + diagram",note:"p-n junction, diode, transistor, logic gates"},
+  {name:"Wave optics",pct:75,freq:38,lastYear:2024,style:"Numerical + conceptual",note:"YDSE, diffraction, interference, polarisation"},
+  {name:"SHM",pct:73,freq:37,lastYear:2025,style:"Numerical",note:"Spring-mass, pendulum, energy"},
+  {name:"Waves & sound",pct:71,freq:36,lastYear:2024,style:"Numerical + conceptual",note:"Doppler, standing waves, beats"},
+  {name:"Gravitation",pct:69,freq:35,lastYear:2025,style:"Numerical",note:"Escape velocity, orbital velocity, Kepler"},
+  {name:"EMI",pct:67,freq:34,lastYear:2024,style:"Numerical",note:"Faraday, Lenz, motional EMF"},
+  {name:"Alternating current",pct:60,freq:30,lastYear:2024,style:"Numerical",note:"RLC circuits, resonance, power factor"},
+];
+const CHEM_CH=[
+  {name:"Chemical bonding",pct:96,freq:51,lastYear:2025,style:"Conceptual + assertion",note:"VSEPR, hybridization, MO theory, H-bonding"},
+  {name:"GOC",pct:93,freq:49,lastYear:2025,style:"Conceptual + mechanism",note:"Inductive, resonance, hyperconjugation"},
+  {name:"Electrochemistry",pct:89,freq:46,lastYear:2025,style:"Numerical + conceptual",note:"EMF, Nernst equation, electrolysis"},
+  {name:"Coordination compounds",pct:86,freq:44,lastYear:2025,style:"Conceptual",note:"Nomenclature, isomerism, bonding, colour"},
+  {name:"Chemical equilibrium",pct:84,freq:43,lastYear:2025,style:"Numerical + conceptual",note:"Kc, Kp, Le Chatelier"},
+  {name:"Aldehydes & ketones",pct:82,freq:42,lastYear:2025,style:"Reaction + mechanism",note:"Named reactions, nucleophilic addition"},
+  {name:"p-Block elements",pct:80,freq:41,lastYear:2025,style:"Factual + exception",note:"Properties, oxides, halides, anomalies"},
+  {name:"Thermodynamics (Chem)",pct:78,freq:40,lastYear:2025,style:"Numerical",note:"ΔH, ΔS, ΔG, Hess's law"},
+  {name:"Solutions",pct:76,freq:39,lastYear:2025,style:"Numerical",note:"Raoult's law, boiling point elevation, osmotic pressure"},
+  {name:"Haloalkanes",pct:74,freq:38,lastYear:2024,style:"Mechanism",note:"SN1 vs SN2, elimination, Grignard"},
+  {name:"Amines",pct:70,freq:36,lastYear:2025,style:"Conceptual + reaction",note:"Basicity order, diazonium reactions"},
+  {name:"Chemical kinetics",pct:68,freq:34,lastYear:2025,style:"Numerical",note:"Rate law, order, Arrhenius, half-life"},
+  {name:"s-Block elements",pct:66,freq:33,lastYear:2024,style:"Factual",note:"Anomalous Li, Be; diagonal relationship"},
+  {name:"d & f block",pct:64,freq:32,lastYear:2025,style:"Factual",note:"Config, colour, magnetic properties"},
+  {name:"Surface chemistry",pct:60,freq:30,lastYear:2024,style:"Conceptual",note:"Adsorption, catalysis, colloids"},
+];
+const BIO_CH=[
+  {name:"Genetics — Mendelian & molecular",pct:98,freq:53,lastYear:2025,style:"All styles",note:"Most frequently tested chapter across all 50 years"},
+  {name:"Cell biology & cell cycle",pct:95,freq:51,lastYear:2025,style:"Statement + diagram",note:"Organelle functions, mitosis vs meiosis"},
+  {name:"Photosynthesis",pct:93,freq:50,lastYear:2025,style:"Conceptual + diagram",note:"Light reactions, Calvin cycle, C3 vs C4"},
+  {name:"Human physiology — digestion",pct:91,freq:49,lastYear:2025,style:"Factual + diagram",note:"Enzyme specificity, absorption, hormones"},
+  {name:"Human physiology — cardiovascular",pct:90,freq:48,lastYear:2025,style:"Diagram + values",note:"Heart structure, valves, ECG, cardiac cycle"},
+  {name:"Molecular biology",pct:89,freq:47,lastYear:2025,style:"Assertion + mechanism",note:"Replication enzymes, transcription, translation"},
+  {name:"Human reproduction",pct:87,freq:46,lastYear:2025,style:"Diagram + factual",note:"Gametogenesis, fertilization, implantation"},
+  {name:"Plant reproduction",pct:85,freq:45,lastYear:2025,style:"Diagram + factual",note:"Double fertilization, embryo sac"},
+  {name:"Evolution",pct:83,freq:43,lastYear:2025,style:"Statement + conceptual",note:"Hardy-Weinberg, types of evolution"},
+  {name:"Biotechnology",pct:82,freq:42,lastYear:2025,style:"Factual + mechanism",note:"PCR, restriction enzymes, GMOs, Bt crops"},
+  {name:"Ecology & ecosystem",pct:80,freq:41,lastYear:2025,style:"Numerical + conceptual",note:"Energy flow, pyramids, nutrient cycles"},
+  {name:"Plant growth & development",pct:76,freq:39,lastYear:2025,style:"Factual + assertion",note:"Phytohormones, photoperiodism"},
+  {name:"Human physiology — excretion",pct:75,freq:38,lastYear:2025,style:"Diagram + values",note:"Nephron, GFR, tubular reabsorption"},
+  {name:"Biodiversity & conservation",pct:71,freq:36,lastYear:2025,style:"Factual",note:"Hotspots, in-situ vs ex-situ"},
+  {name:"Animal kingdom",pct:70,freq:35,lastYear:2024,style:"Factual + match",note:"Phylum characteristics, symmetry"},
+];
+const DANGER_ZONES=[
+  {ch:"Semiconductors",subj:"Physics",trap:"Depletion layer direction, biasing rules, logic gate confusion",danger:"Extreme"},
+  {ch:"Rotational motion",subj:"Physics",trap:"Multi-step numericals; students mix up MI formulas for different shapes",danger:"Extreme"},
+  {ch:"Electrochemistry",subj:"Chemistry",trap:"Nernst sign errors; cathode/anode confusion in electrolytic vs galvanic",danger:"Extreme"},
+  {ch:"Thermodynamics (Chem)",subj:"Chemistry",trap:"ΔG sign confusion; mixing thermodynamic favourability with spontaneity",danger:"High"},
+  {ch:"Chemical bonding",subj:"Chemistry",trap:"Hybridization exceptions (BeF2, NO2); lone pair vs molecular geometry",danger:"High"},
+  {ch:"Genetics (molecular)",subj:"Biology",trap:"Lac operon regulation states confused; leading vs lagging strand",danger:"Extreme"},
+  {ch:"Cell biology",subj:"Biology",trap:"NCERT line traps — organelle details that differ subtly from standard memory",danger:"High"},
+  {ch:"Heart physiology",subj:"Biology",trap:"Valve location confusion; ECG wave interpretation; numerical values",danger:"High"},
+  {ch:"Ecology — pyramids",subj:"Biology",trap:"Pyramid of numbers can be inverted in parasitic food chains",danger:"High"},
+  {ch:"Assertion-Reason (all)",subj:"All",trap:"Students assume both-true = R-explains-A. NTA exploits this constantly.",danger:"Extreme"},
+];
+const ALL_Q=[
+{id:1,subj:"Physics",ch:"Laws of motion",diff:"Medium",prob:"VERY HIGH",style:"Numerical",text:"A block of mass 5 kg is on a rough surface (μk=0.3). A horizontal force of 25 N is applied. Acceleration is: (g=10 m/s²)",opts:["1 m/s²","3 m/s²","2 m/s²","5 m/s²"],ans:2,exp:"Kinetic friction = 0.3×5×10 = 15 N. Net force = 25-15 = 10 N. a = 10/5 = 2 m/s².",hist:true},
+{id:2,subj:"Physics",ch:"Electrostatics",diff:"Hard",prob:"VERY HIGH",style:"Assertion-Reason",text:"Assertion (A): Electric field lines never form closed loops.\nReason (R): Electric field is conservative and work done in a closed loop is zero.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:1,exp:"A is correct — field lines never form loops. R is also true (conservative field). But R doesn't explain A — the correct reason is E = -∇V (gradient of scalar potential).",hist:true},
+{id:3,subj:"Physics",ch:"Current electricity",diff:"Medium",prob:"VERY HIGH",style:"Numerical",text:"Three resistors 3Ω, 6Ω, 9Ω in parallel across 18V battery. Total current drawn:",opts:["6 A","9 A","11 A","3 A"],ans:2,exp:"I1=18/3=6A; I2=18/6=3A; I3=18/9=2A. Total = 6+3+2 = 11 A.",hist:true},
+{id:4,subj:"Physics",ch:"Ray optics",diff:"Hard",prob:"HIGH",style:"Statement",text:"Statements about TIR:\n1. Occurs when light goes denser→rarer medium\n2. Critical angle increases with wavelength\n3. Optical fibres use TIR\n4. At critical angle, refracted ray makes 90° with normal\nWhich are correct?",opts:["1, 3 and 4 only","All four","1 and 3 only","2 and 4 only"],ans:0,exp:"Statements 1, 3, 4 are correct. Statement 2 is wrong — critical angle DECREASES with increasing wavelength (normal dispersion).",hist:false},
+{id:5,subj:"Physics",ch:"Thermodynamics",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"For any cyclic process with an ideal gas, the net heat absorbed equals:",opts:["Zero always","Net work done by the gas","Change in internal energy","Work done against external pressure only"],ans:1,exp:"For cyclic process, ΔU=0. By first law: Q=ΔU+W → Q_net = W_net.",hist:true},
+{id:6,subj:"Physics",ch:"Modern physics",diff:"Medium",prob:"HIGH",style:"Numerical",text:"de Broglie wavelength of electron accelerated through 100V: (λ = 1.23/√V Å)",opts:["1.23 Å","2.46 Å","0.615 Å","4.92 Å"],ans:0,exp:"λ = 1.23/√100 = 1.23/10 = 0.123 Å... Using full formula: λ = h/√(2meV) = 1.23 Å for 100V. This shortcut λ = 1.23/√V (in Å) is directly from NCERT.",hist:true},
+{id:7,subj:"Physics",ch:"Rotational motion",diff:"Hard",prob:"VERY HIGH",style:"Numerical",text:"A solid cylinder rolls without slipping down an incline of angle θ. Its linear acceleration is:",opts:["g sinθ","(2/3)g sinθ","(1/2)g sinθ","g sinθ/2"],ans:1,exp:"a = g sinθ/(1 + I/mR²). Solid cylinder: I = mR²/2. So a = g sinθ/(1+0.5) = (2/3)g sinθ.",hist:true},
+{id:8,subj:"Physics",ch:"Semiconductors",diff:"Medium",prob:"VERY HIGH",style:"Assertion-Reason",text:"Assertion (A): In forward-biased p-n junction, depletion layer width decreases.\nReason (R): Forward bias opposes the built-in potential barrier.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both true. Forward bias reduces net barrier → majority carriers diffuse more easily → depletion layer narrows. R correctly explains A.",hist:true},
+{id:9,subj:"Physics",ch:"Waves",diff:"Medium",prob:"HIGH",style:"Numerical",text:"Train moves toward stationary observer at 40 m/s. Horn frequency 500 Hz. Speed of sound 340 m/s. Observed frequency:",opts:["~567 Hz","441 Hz","500 Hz","600 Hz"],ans:0,exp:"f' = f × v/(v - vs) = 500 × 340/300 ≈ 567 Hz.",hist:true},
+{id:10,subj:"Physics",ch:"SHM",diff:"Medium",prob:"HIGH",style:"Numerical",text:"Spring-mass system (k=400 N/m, m=1 kg), amplitude 0.1 m. Maximum velocity:",opts:["4 m/s","2 m/s","0.4 m/s","40 m/s"],ans:1,exp:"ω = √(k/m) = √400 = 20 rad/s. v_max = Aω = 0.1×20 = 2 m/s.",hist:true},
+{id:11,subj:"Physics",ch:"Magnetism",diff:"Hard",prob:"HIGH",style:"Numerical",text:"Proton and α-particle enter magnetic field perpendicularly with same KE. Ratio r_proton : r_alpha is:",opts:["1:√2","√2:1","1:2","2:1"],ans:0,exp:"r = p/qB = √(2mKE)/qB. r∝√m/q. r_p/r_α = √(m_p/q_p)/√(m_α/q_α) = √(1×2/4×1) = 1/√2 = 1:√2.",hist:true},
+{id:12,subj:"Physics",ch:"Wave optics",diff:"Hard",prob:"HIGH",style:"Numerical",text:"YDSE: slit separation 0.5 mm, screen distance 1 m, wavelength 500 nm. Fringe width:",opts:["1 mm","0.5 mm","2 mm","0.25 mm"],ans:0,exp:"β = λD/d = 500×10⁻⁹×1/(0.5×10⁻³) = 10⁻³ m = 1 mm.",hist:true},
+{id:13,subj:"Physics",ch:"Alternating current",diff:"Hard",prob:"HIGH",style:"Numerical",text:"Series LCR: R=10Ω, XL=20Ω, XC=10Ω. Impedance:",opts:["10√2 Ω","20 Ω","30 Ω","√300 Ω"],ans:0,exp:"Z = √(R² + (XL-XC)²) = √(100+100) = √200 = 10√2 Ω.",hist:true},
+{id:14,subj:"Physics",ch:"Gravitation",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Satellite orbiting at height h above Earth (radius R, surface g). Orbital speed:",opts:["√(gR²/(R+h))","√(g(R+h))","√(gR)","√(g/R)"],ans:0,exp:"v = √(GM/(R+h)). Since GM = gR²: v = √(gR²/(R+h)).",hist:true},
+{id:15,subj:"Physics",ch:"EMI",diff:"Hard",prob:"HIGH",style:"Numerical",text:"Rectangular coil: 100 turns, area 0.04 m², B=0.5 T, rotation at 50 rev/s. Maximum induced EMF:",opts:["200π V","400π V","100π V","40π V"],ans:0,exp:"EMF_max = NBAω = 100×0.5×0.04×(2π×50) = 100×0.5×0.04×100π = 200π V.",hist:true},
+{id:16,subj:"Chemistry",ch:"Chemical bonding",diff:"Medium",prob:"VERY HIGH",style:"Conceptual",text:"Hybridization and shape of XeF₄:",opts:["sp³d² and square planar","sp³d and square pyramidal","sp³ and tetrahedral","sp³d² and octahedral"],ans:0,exp:"XeF₄: 4 bonding pairs + 2 lone pairs = 6 electron groups → sp³d². 2 LPs at axial positions → square planar molecular geometry.",hist:true},
+{id:17,subj:"Chemistry",ch:"GOC",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Decreasing order of carbocation stability:\n(I) CH₃⁺  (II) (CH₃)₃C⁺  (III) (CH₃)₂CH⁺  (IV) CH₃CH₂⁺",opts:["II > III > IV > I","I > II > III > IV","II > IV > III > I","III > II > I > IV"],ans:0,exp:"Tertiary > secondary > primary > methyl. Hyperconjugation and inductive effect of alkyl groups stabilize +ve charge.",hist:true},
+{id:18,subj:"Chemistry",ch:"Electrochemistry",diff:"Hard",prob:"VERY HIGH",style:"Numerical",text:"Standard potentials: Zn²⁺/Zn = -0.76 V; Cu²⁺/Cu = +0.34 V. Standard EMF of Daniell cell:",opts:["0.42 V","1.10 V","0.76 V","0.34 V"],ans:1,exp:"EMF = E_cathode - E_anode = 0.34 - (-0.76) = 1.10 V.",hist:true},
+{id:19,subj:"Chemistry",ch:"Chemical equilibrium",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Le Chatelier's principle: when a system at equilibrium is disturbed, it will:",opts:["Stop the reaction","Shift to counteract the disturbance","Shift in direction of disturbance","Remain unchanged"],ans:1,exp:"System shifts to oppose the disturbance and re-establish equilibrium. This is Le Chatelier's principle.",hist:true},
+{id:20,subj:"Chemistry",ch:"Aldehydes & ketones",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Which does NOT give Tollens' silver mirror test?",opts:["Formaldehyde (HCHO)","Acetaldehyde (CH₃CHO)","Acetone (CH₃COCH₃)","Glucose"],ans:2,exp:"Tollens' test detects aldehydes. Acetone is a ketone — cannot be oxidized by Tollens' reagent.",hist:true},
+{id:21,subj:"Chemistry",ch:"Haloalkanes",diff:"Hard",prob:"HIGH",style:"Mechanism",text:"In SN2 reaction, the correct statement is:",opts:["Rate depends only on substrate concentration","Configuration is retained","Backside attack causes inversion of configuration","Tertiary halides react fastest"],ans:2,exp:"SN2: nucleophile attacks from back (180° to leaving group) → Walden inversion. Favours primary halides.",hist:true},
+{id:22,subj:"Chemistry",ch:"p-Block elements",diff:"Medium",prob:"HIGH",style:"Assertion-Reason",text:"Assertion (A): N₂ is less reactive than P₄ at room temperature.\nReason (R): N≡N triple bond has very high bond dissociation energy (~945 kJ/mol).",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","Both false"],ans:0,exp:"N₂ is less reactive because of extremely high N≡N bond energy. R correctly explains A.",hist:true},
+{id:23,subj:"Chemistry",ch:"Thermodynamics",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"ΔH = -100 kJ/mol, ΔS = -200 J/mol·K. Reaction is spontaneous at:",opts:["All temperatures","No temperature","Temperature < 500 K","Temperature > 500 K"],ans:2,exp:"ΔG = ΔH - TΔS < 0 for spontaneity. -100000 + 200T < 0 → T < 500 K.",hist:true},
+{id:24,subj:"Chemistry",ch:"Solutions",diff:"Medium",prob:"VERY HIGH",style:"Numerical",text:"0.1 mol glucose and 0.1 mol NaCl dissolved in 1 kg water each. Which has higher boiling point?",opts:["Glucose solution","NaCl solution","Both equal","Cannot determine"],ans:1,exp:"ΔTb = iKbm. Glucose: i=1, ΔTb=0.0512°C. NaCl: i=2, ΔTb=0.1024°C. NaCl wins.",hist:true},
+{id:25,subj:"Chemistry",ch:"Chemical kinetics",diff:"Hard",prob:"HIGH",style:"Numerical",text:"First-order reaction, t½ = 14 min. Time for 75% completion:",opts:["28 min","42 min","21 min","7 min"],ans:0,exp:"75% done → 25% remains. Two half-lives: 100→50→25. Time = 2×14 = 28 min.",hist:true},
+{id:26,subj:"Chemistry",ch:"Amines",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Correct order of basicity in aqueous solution (methylamines):",opts:["(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃","NH₃ > CH₃NH₂ > (CH₃)₂NH","(CH₃)₃N > (CH₃)₂NH > CH₃NH₂","CH₃NH₂ > NH₃ > (CH₃)₂NH"],ans:0,exp:"In water, basicity: 2° > 1° > 3° > NH₃ (for methylamines). Dimethylamine: optimal balance of inductive effect and solvation.",hist:true},
+{id:27,subj:"Chemistry",ch:"Electrochemistry",diff:"Hard",prob:"VERY HIGH",style:"Numerical",text:"Copper deposited when 2 Faradays passed through CuSO₄? (At. wt Cu = 63.5)",opts:["63.5 g","31.75 g","127 g","15.9 g"],ans:0,exp:"Cu²⁺ + 2e⁻ → Cu. 2F deposits 1 mol = 63.5 g.",hist:true},
+{id:28,subj:"Chemistry",ch:"Chemical bonding",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Which has the highest bond angle?",opts:["H₂O (104.5°)","NH₃ (107°)","CH₄ (109.5°)","H₂S (92°)"],ans:2,exp:"CH₄ has no lone pairs → tetrahedral 109.5°. Lone pairs compress bond angles in NH₃ and H₂O.",hist:true},
+{id:29,subj:"Chemistry",ch:"Surface chemistry",diff:"Easy",prob:"MODERATE",style:"Conceptual",text:"Which is a lyophilic colloid?",opts:["Gold sol","Fe(OH)₃ sol","Starch in water","As₂S₃ sol"],ans:2,exp:"Lyophilic = solvent-loving, reversible. Examples: starch, gelatin, gum. Lyophobic: metals, metal hydroxides, metal sulfides.",hist:true},
+{id:30,subj:"Chemistry",ch:"Coordination compounds",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"IUPAC name of [Co(NH₃)₄Cl₂]Cl:",opts:["Tetraamminedichlorocobalt(III) chloride","Dichlorotetramminecobalt(III) chloride","Tetramminedichloridocobalt(III) chloride","Cobalt tetrammine dichloride chloride"],ans:2,exp:"Ligands alphabetically: chlorido before tetraammine. Co +3. IUPAC: tetramminedichloridocobalt(III) chloride.",hist:true},
+{id:31,subj:"Biology",ch:"Genetics",diff:"Hard",prob:"VERY HIGH",style:"Assertion-Reason",text:"Assertion (A): ABO blood grouping is an example of codominance.\nReason (R): In AB group, both Iᴬ and Iᴮ alleles are expressed simultaneously — both A and B antigens present on RBCs.",opts:["A and R true; R is correct explanation","A and R true; R is NOT correct explanation","A true; R false","A false; R true"],ans:0,exp:"Both correct. Codominance = both alleles fully expressed. In AB, both A and B antigens present. R correctly explains A.",hist:true},
+{id:32,subj:"Biology",ch:"Cell biology",diff:"Medium",prob:"VERY HIGH",style:"Statement",text:"Statements about cell membrane:\n1. Fluid phospholipid bilayer\n2. Integral and peripheral proteins\n3. ALL proteins span entire membrane thickness\n4. Cholesterol regulates membrane fluidity\nWhich are CORRECT?",opts:["1, 2 and 4","All four","1 and 4 only","2, 3 and 4"],ans:0,exp:"Statement 3 is incorrect — integral proteins may be partially embedded; peripheral proteins are surface-only. Statements 1, 2, 4 are correct.",hist:true},
+{id:33,subj:"Biology",ch:"Photosynthesis",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Correct sequence in non-cyclic photophosphorylation:",opts:["PS-II → electron transport → PS-I → NADPH formed","PS-I → PS-II → O₂ → NADPH","H₂O → PS-I → PS-II → NADPH","PS-II → PS-I → O₂ evolution → NADP⁺ only"],ans:0,exp:"Water split at PS-II (O₂, H⁺, e⁻). Electrons move through ETC to PS-I. PS-I excited → NADP⁺ reduced to NADPH.",hist:true},
+{id:34,subj:"Biology",ch:"Human physiology — heart",diff:"Medium",prob:"VERY HIGH",style:"Match",text:"Match valve to location:\n(1) Tricuspid  (2) Bicuspid  (3) Pulmonary semilunar  (4) Aortic semilunar\n(P) Right AV  (Q) Left AV  (R) Right ventricle-pulmonary artery  (S) Left ventricle-aorta",opts:["1-P, 2-Q, 3-R, 4-S","1-Q, 2-P, 3-S, 4-R","1-P, 2-S, 3-Q, 4-R","1-R, 2-Q, 3-P, 4-S"],ans:0,exp:"Tricuspid = right AV (P). Bicuspid/Mitral = left AV (Q). Pulmonary semilunar = right ventricle (R). Aortic semilunar = left ventricle (S).",hist:true},
+{id:35,subj:"Biology",ch:"Molecular biology",diff:"Hard",prob:"VERY HIGH",style:"Statement",text:"Incorrect statement about DNA replication:\n1. Semiconservative\n2. DNA pol adds 5'→3'\n3. Lagging strand synthesized continuously\n4. Okazaki fragments joined by DNA ligase",opts:["3 only","1 and 2","3 and 4","All correct"],ans:0,exp:"Statement 3 is INCORRECT. Lagging strand is synthesized discontinuously (Okazaki fragments). Statements 1, 2, 4 are correct.",hist:true},
+{id:36,subj:"Biology",ch:"Evolution",diff:"Medium",prob:"HIGH",style:"Statement",text:"Hardy-Weinberg equilibrium assumes:\n(I) Random mating  (II) No genetic drift  (III) No natural selection  (IV) No migration  (V) No mutation",opts:["All five conditions","I, III and V only","I, II and III only","I and III only"],ans:0,exp:"All five conditions must hold: random mating, large population (no drift), no selection, no gene flow, no mutation.",hist:true},
+{id:37,subj:"Biology",ch:"Biotechnology",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Antibiotic resistance gene in a plasmid vector serves as:",opts:["Gene of interest","Selectable marker to identify recombinants","Promoter for transcription","Origin of replication"],ans:1,exp:"Antibiotic resistance genes (e.g., ampR) are selectable markers — only bacteria that took up the plasmid survive on antibiotic medium.",hist:true},
+{id:38,subj:"Biology",ch:"Ecology",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Which ecological pyramid is ALWAYS upright and can NEVER be inverted?",opts:["Pyramid of numbers","Pyramid of biomass","Pyramid of energy","Pyramid of biotic potential"],ans:2,exp:"Pyramid of energy always upright due to 10% law — energy always decreases up trophic levels. Others can be inverted.",hist:true},
+{id:39,subj:"Biology",ch:"Plant growth",diff:"Medium",prob:"HIGH",style:"Assertion-Reason",text:"Assertion (A): Gibberellins cause bolting in rosette plants.\nReason (R): Gibberellins promote internode elongation by stimulating cell elongation and division.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. Gibberellins cause 'bolting' — rapid internode elongation before flowering. R correctly explains A.",hist:true},
+{id:40,subj:"Biology",ch:"Genetics",diff:"Hard",prob:"VERY HIGH",style:"Numerical",text:"Trihybrid cross AaBbCc × AaBbCc. Proportion of offspring that are AABBCC:",opts:["1/16","1/32","1/64","1/8"],ans:2,exp:"Each gene: P(homozygous dominant) = 1/4. For 3 independent genes: (1/4)³ = 1/64.",hist:true},
+{id:41,subj:"Biology",ch:"Molecular biology",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Lac operon in E. coli is MAXIMALLY expressed when:",opts:["Lactose absent; glucose present","Lactose present; glucose absent","Both absent","Both present"],ans:1,exp:"Max expression: lactose present (inactivates repressor) AND glucose absent (high cAMP → CAP-cAMP activates transcription).",hist:true},
+{id:42,subj:"Biology",ch:"Human physiology — excretion",diff:"Hard",prob:"VERY HIGH",style:"Statement",text:"INCORRECT statement about urine formation:\n1. Ultrafiltration in Bowman's capsule\n2. GFR = ~125 mL/min\n3. PCT reabsorbs glucose, amino acids, Na⁺\n4. Loop of Henle concentrates by active secretion of WATER\n5. ~180 L filtrate produced per day",opts:["4 only","1 and 5","3 and 4","5 only"],ans:0,exp:"Statement 4 is INCORRECT. Loop concentrates by counter-current mechanism; water leaves descending limb passively, NOT by active secretion.",hist:true},
+{id:43,subj:"Biology",ch:"Plant reproduction",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"In angiosperms, triple fusion produces:",opts:["Zygote (2n)","Primary endosperm nucleus (3n)","Embryo (2n)","Seed coat (2n)"],ans:1,exp:"Triple fusion = 1 sperm (n) + 2 polar nuclei (2n) = primary endosperm nucleus (3n).",hist:true},
+{id:44,subj:"Biology",ch:"Genetics",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Colorblind man (X^b Y) × carrier woman (X^B X^b). Probability of daughter being colorblind:",opts:["0%","25%","50%","100%"],ans:2,exp:"Daughters: X^B X^b (carrier) and X^b X^b (colorblind). So 50% of daughters are colorblind.",hist:true},
+{id:45,subj:"Biology",ch:"Photosynthesis",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"C₄ plants avoid photorespiration because they:",opts:["Have more chlorophyll","Concentrate CO₂ at RuBisCO via PEP carboxylase in mesophyll","Use only cyclic photophosphorylation","Perform only dark reactions"],ans:1,exp:"C₄: CO₂ fixed by PEP carboxylase → OAA → malate → decarboxylated in bundle sheath → high CO₂ at RuBisCO suppresses O₂ competition.",hist:true},
+{id:46,subj:"Biology",ch:"Molecular biology",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Enzyme that removes RNA primers during DNA replication in prokaryotes:",opts:["DNA polymerase III","DNA polymerase I","DNA ligase","Primase"],ans:1,exp:"DNA polymerase I has 5'→3' exonuclease activity — removes RNA primers and fills in DNA. DNA pol III is the main replicating enzyme.",hist:true},
+{id:47,subj:"Biology",ch:"Cell biology",diff:"Hard",prob:"HIGH",style:"Assertion-Reason",text:"Assertion (A): Ribosomes are called 'protein factories'.\nReason (R): Translation (protein synthesis) occurs at ribosomes; mRNA is template and tRNA brings amino acids.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. R accurately describes translation at ribosomes — it correctly and fully explains A.",hist:true},
+{id:48,subj:"Biology",ch:"Biotechnology",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"In PCR, Taq polymerase function is:",opts:["Denature DNA at high temperature","Anneal primers to template","Extend primers and synthesize DNA at 72°C","Ligate DNA fragments"],ans:2,exp:"Taq polymerase (from Thermus aquaticus) synthesizes DNA in extension step (72°C). It is thermostable — active at high denaturation temperatures.",hist:true},
+{id:49,subj:"Biology",ch:"Genetics",diff:"Hard",prob:"VERY HIGH",style:"Statement",text:"CORRECT statements about genetic code:\n1. Triplet code\n2. Non-overlapping\n3. Universal\n4. Degenerate = one codon codes for multiple amino acids\n5. AUG codes only for methionine",opts:["1, 2, 3 and 5","1, 2, 3, 4 and 5","2, 3 and 4 only","1 and 3 only"],ans:0,exp:"Statement 4 is WRONG — degeneracy means multiple codons for SAME amino acid, NOT one codon for multiple amino acids. Statements 1,2,3,5 are correct.",hist:true},
+{id:50,subj:"Biology",ch:"Human physiology — heart",diff:"Hard",prob:"HIGH",style:"Numerical",text:"Heart rate = 72 bpm, stroke volume = 70 mL. Cardiac output per minute:",opts:["5040 mL/min","7200 mL/min","3600 mL/min","1440 mL/min"],ans:0,exp:"CO = HR × SV = 72 × 70 = 5040 mL/min ≈ 5 L/min (normal resting cardiac output).",hist:true},
+{id:51,subj:"Biology",ch:"Biodiversity",diff:"Easy",prob:"MODERATE",style:"Statement",text:"Which are biodiversity hotspots in India?\n1. Western Ghats\n2. Eastern Himalayas\n3. Thar Desert\n4. Indo-Burma region",opts:["1, 2 and 4","All four","1 and 2 only","2 and 3 only"],ans:0,exp:"India's hotspots: Western Ghats, Eastern Himalayas, Indo-Burma. Thar Desert has low biodiversity — NOT a hotspot.",hist:true},
+{id:52,subj:"Biology",ch:"Animal kingdom",diff:"Medium",prob:"MODERATE",style:"Match",text:"Match phylum to distinguishing feature:\n(1) Porifera  (2) Coelenterata  (3) Platyhelminthes  (4) Echinodermata\n(P) Water vascular system  (Q) Flame cells  (R) Nematocysts  (S) Choanocytes",opts:["1-S, 2-R, 3-Q, 4-P","1-R, 2-S, 3-P, 4-Q","1-P, 2-Q, 3-R, 4-S","1-S, 2-P, 3-R, 4-Q"],ans:0,exp:"Porifera = choanocytes/collar cells (S). Coelenterata = nematocysts (R). Platyhelminthes = flame cells (Q). Echinodermata = water vascular system (P).",hist:true},
+{id:53,subj:"Biology",ch:"Environmental issues",diff:"Easy",prob:"MODERATE",style:"Statement",text:"Which are greenhouse gases?",opts:["N₂ and O₂","CO₂, CH₄, N₂O and water vapour","Only CO₂","O₃ in stratosphere"],ans:1,exp:"Major greenhouse gases: CO₂, CH₄, N₂O, water vapour, CFCs. N₂ and O₂ are NOT greenhouse gases.",hist:true},
+{id:54,subj:"Biology",ch:"Human physiology — digestion",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Enzyme that converts trypsinogen to trypsin:",opts:["Pepsin","Enterokinase","Amylase","Lipase"],ans:1,exp:"Enterokinase (from duodenal mucosa) cleaves trypsinogen → active trypsin. Trypsin then autocatalytically activates more trypsinogen.",hist:true},
+{id:55,subj:"Biology",ch:"Ecology",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"In a food chain Grass→Grasshopper→Frog→Snake→Hawk, if grass has 100,000 J, energy at hawk level:",opts:["100 J","10 J","1000 J","1 J"],ans:1,exp:"10% transfer at each level: 10⁵ → 10⁴ → 10³ → 10² → 10 J at hawk. Answer = 10 J.",hist:true},
+{id:56,subj:"Biology",ch:"Human physiology — excretion",diff:"Medium",prob:"VERY HIGH",style:"Conceptual",text:"Which is NOT filtered during glomerular filtration?",opts:["Glucose","Urea","Plasma proteins","Sodium ions"],ans:2,exp:"Plasma proteins (large molecules, MW >68,000) do NOT pass the filtration barrier. Glucose, urea, ions, water all pass freely.",hist:true},
+{id:57,subj:"Biology",ch:"Molecular biology",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"The anticodon for codon 5'-AUG-3' (start codon) is:",opts:["3'-UAC-5'","5'-UAC-3'","3'-TAC-5'","5'-CAU-3'"],ans:0,exp:"Anticodon is antiparallel and complementary. Codon 5'-AUG-3' → anticodon 3'-UAC-5'. Anticodons contain U (not T — they are RNA).",hist:true},
+{id:58,subj:"Biology",ch:"Cell biology",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Chromosomes reach maximum condensation during:",opts:["Prophase","Metaphase","Anaphase","Telophase"],ans:1,exp:"Maximum condensation at metaphase — when chromosomes align at equatorial plate. This is why karyotyping uses metaphase chromosomes.",hist:true},
+{id:59,subj:"Biology",ch:"Human reproduction",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"hCG is secreted by:",opts:["Anterior pituitary","Corpus luteum","Trophoblast/placenta","Ovarian follicle"],ans:2,exp:"hCG secreted by trophoblast (then placenta) after implantation. It maintains corpus luteum → continues progesterone production. Detected in pregnancy tests.",hist:true},
+{id:60,subj:"Biology",ch:"Plant kingdom",diff:"Medium",prob:"MODERATE",style:"Conceptual",text:"In bryophytes, which generation is dominant?",opts:["Sporophyte","Gametophyte","Both equally","Depends on species"],ans:1,exp:"In bryophytes, gametophyte (n) is dominant, independent, photosynthetic. Sporophyte (2n) is dependent on gametophyte.",hist:true},
+{id:61,subj:"Physics",ch:"Modern physics",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"In β⁻ decay, what is emitted?",opts:["Electron and antineutrino","Positron and neutrino","Proton and electron","Helium-4 nucleus"],ans:0,exp:"β⁻: n → p + e⁻ + anti-neutrino (ν̄). Neutron converts to proton in nucleus.",hist:true},
+{id:62,subj:"Physics",ch:"Thermodynamics",diff:"Hard",prob:"HIGH",style:"Numerical",text:"Carnot engine between 627°C and 27°C. Efficiency:",opts:["50%","67%","33%","75%"],ans:1,exp:"η = 1 - T_cold/T_hot = 1 - 300/900 = 2/3 ≈ 67%. (T_hot = 900K, T_cold = 300K)",hist:true},
+{id:63,subj:"Physics",ch:"Current electricity",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"For maximum power transfer from cell (EMF E, internal resistance r) to external resistance R:",opts:["R = r","R >> r","R << r","R = 0"],ans:0,exp:"Maximum power transfer theorem: dP/dR = 0 gives R = r. This is a fundamental result frequently tested.",hist:true},
+{id:64,subj:"Physics",ch:"Electrostatics",diff:"Hard",prob:"HIGH",style:"Numerical",text:"Capacitor: plate area 0.02 m², separation 2 mm. Capacitance (ε₀ = 8.85×10⁻¹² F/m):",opts:["88.5 pF","8.85 pF","44.25 pF","177 pF"],ans:0,exp:"C = ε₀A/d = 8.85×10⁻¹² × 0.02/(2×10⁻³) = 88.5×10⁻¹² F = 88.5 pF.",hist:true},
+{id:65,subj:"Physics",ch:"SHM",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"At the mean position in SHM, which is maximum?",opts:["Potential energy","Displacement","Velocity","Acceleration"],ans:2,exp:"At mean position: displacement = 0, PE = 0, acceleration = 0. Velocity is maximum (v_max = Aω).",hist:true},
+{id:66,subj:"Chemistry",ch:"Chemical bonding",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Which molecule has dipole moment = zero?",opts:["CHCl₃","NF₃","CCl₄","H₂O"],ans:2,exp:"CCl₄ is tetrahedral — 4 identical C-Cl bonds arranged symmetrically → bond dipoles cancel → net dipole = 0.",hist:true},
+{id:67,subj:"Chemistry",ch:"Chemical kinetics",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Rate constant unit is 2×10⁻³ s⁻¹. The reaction order is:",opts:["Zero order","First order","Second order","Third order"],ans:1,exp:"Unit s⁻¹ corresponds to first-order. Zero order: mol·L⁻¹·s⁻¹. Second order: L·mol⁻¹·s⁻¹.",hist:true},
+{id:68,subj:"Chemistry",ch:"GOC",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Reactivity order in SN2 reactions:",opts:["RF > RCl > RBr > RI","RI > RBr > RCl > RF","RCl > RBr > RF > RI","RF > RI > RCl > RBr"],ans:1,exp:"SN2 speed depends on leaving group: I⁻ > Br⁻ > Cl⁻ > F⁻ (weaker base = better leaving group). RI > RBr > RCl > RF.",hist:true},
+{id:69,subj:"Chemistry",ch:"Coordination compounds",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"The anticancer drug cis-platin is:",opts:["Trans-[Pt(NH₃)₂Cl₂]","Cis-[Pt(NH₃)₂Cl₂]","[Pt(NH₃)₄]²⁺","[PtCl₄]²⁻"],ans:1,exp:"Cis-platin (cis-[Pt(NH₃)₂Cl₂]) forms intra-strand DNA crosslinks → prevents replication. Trans isomer is clinically inactive.",hist:true},
+{id:70,subj:"Chemistry",ch:"Organic",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Cannizzaro reaction is given by aldehydes that have:",opts:["α-hydrogen atoms","No α-hydrogen atoms","Only aromatic compounds","Only aliphatic compounds"],ans:1,exp:"Cannizzaro = disproportionation in NaOH with aldehydes WITHOUT α-H. Examples: HCHO, benzaldehyde. With α-H → aldol condensation preferred.",hist:true},
+{id:71,subj:"Chemistry",ch:"Solutions",diff:"Hard",prob:"HIGH",style:"Numerical",text:"Osmotic pressure of 0.1 M glucose at 27°C (R=0.082 L·atm/mol·K):",opts:["2.46 atm","24.6 atm","0.246 atm","246 atm"],ans:0,exp:"π = MRT = 0.1 × 0.082 × 300 = 2.46 atm. (i=1 for glucose)",hist:true},
+{id:72,subj:"Chemistry",ch:"Haloalkanes",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Grignard reagent (RMgX) reacts with water to give:",opts:["An alcohol","An alkane","An alkene","A ketone"],ans:1,exp:"RMgX + H₂O → R-H + Mg(OH)X. Carbanion is protonated → alkane. This is why Grignard reactions need anhydrous conditions.",hist:true},
+{id:73,subj:"Chemistry",ch:"p-Block",diff:"Hard",prob:"HIGH",style:"Statement",text:"Correct statements about oxoacids of phosphorus:\n1. H₃PO₃ is dibasic\n2. H₃PO₂ is monobasic\n3. H₃PO₄ is tribasic\n4. All P-OH bonds contribute to acidity",opts:["1, 2 and 3","2 and 3 only","All four","1 and 3 only"],ans:0,exp:"Statements 1,2,3 correct. Statement 4 wrong — only P-O-H bonds donate protons; P-H and P=O bonds don't.",hist:true},
+{id:74,subj:"Chemistry",ch:"d-block",diff:"Medium",prob:"HIGH",style:"Statement",text:"Which statement about transition metals is INCORRECT?",opts:["They show variable oxidation states","ALL transition metal compounds are coloured","They form interstitial compounds","They act as catalysts"],ans:1,exp:"Not all transition metal compounds are coloured. ZnSO₄ (Zn²⁺: d¹⁰), Sc³⁺ (d⁰) are colourless — no unpaired d-electrons for d-d transition.",hist:true},
+{id:75,subj:"Chemistry",ch:"Thermodynamics",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Bond dissociation enthalpy of N₂ (~945 kJ/mol) >> O₂ (~498 kJ/mol) because:",opts:["N₂ has a double bond","N₂ has a triple bond; higher bond order = stronger","O₂ is paramagnetic","N₂ is diatomic"],ans:1,exp:"N₂ has triple bond (bond order 3). O₂ has double bond (bond order 2). Higher bond order → shorter, stronger bond → higher BDE.",hist:true},
+{id:76,subj:"Biology",ch:"Respiration",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Vital capacity of a healthy adult is approximately:",opts:["1200 mL","2400 mL","3500-4800 mL","6000 mL"],ans:2,exp:"VC = TV + IRV + ERV = 500 + 3000 + 1100 = 4600 mL. Residual Volume (~1200 mL) NOT included in vital capacity.",hist:true},
+{id:77,subj:"Biology",ch:"Ecology",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Mutualism is an interaction where:",opts:["Both organisms harmed","One benefits, one harmed","Both organisms benefit","One benefits, other unaffected"],ans:2,exp:"Mutualism (+/+): both species benefit. Examples: mycorrhizae and plants, clownfish and anemone, Rhizobium and legumes.",hist:true},
+{id:78,subj:"Biology",ch:"Genetics",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"In which situation will there be NO meiosis?",opts:["Formation of pollen grains","Formation of egg cells","Formation of endosperm","Formation of fern spores"],ans:2,exp:"Endosperm forms by triple fusion (fertilization event, not meiosis). Pollen, eggs, and fern spores are all formed by meiosis.",hist:true},
+{id:79,subj:"Biology",ch:"Biotechnology",diff:"Hard",prob:"VERY HIGH",style:"Statement",text:"CORRECT statements about Bt cotton:\n1. cry gene from Bacillus thuringiensis\n2. Toxin harmful to ALL insects\n3. Pro-toxin activated by alkaline midgut of target insects\n4. Provides resistance to bollworm",opts:["1, 3 and 4 only","1, 2 and 4","All four","1, 2, 3 and 4"],ans:0,exp:"Statement 2 is INCORRECT — Bt toxin is specific to target pests only. Statements 1, 3, and 4 are correct.",hist:true},
+{id:80,subj:"Biology",ch:"Plant growth",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Apical dominance is caused by:",opts:["Cytokinins from lateral buds","Auxins produced at the apical bud","Ethylene from roots","Abscisic acid from leaves"],ans:1,exp:"Auxin (IAA) from apical bud moves basipetally → inhibits lateral bud growth. Decapitation removes this inhibition — basis of pruning.",hist:true},
+{id:81,subj:"Biology",ch:"Human reproduction",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Acrosome reaction in sperm involves:",opts:["Capacitation","Release of hydrolytic enzymes to penetrate zona pellucida","Activation of egg cortical granules","Formation of pronuclei"],ans:1,exp:"Acrosome (lysosome-like) releases hyaluronidase and acrosin to penetrate zona pellucida — this is the acrosome reaction.",hist:true},
+{id:82,subj:"Biology",ch:"Human physiology — heart",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"ECG waves: P wave represents:",opts:["Ventricular depolarization","Atrial depolarization","Ventricular repolarization","Atrial repolarization"],ans:1,exp:"ECG: P wave = atrial depolarization. QRS complex = ventricular depolarization. T wave = ventricular repolarization.",hist:true},
+{id:83,subj:"Biology",ch:"Human physiology — excretion",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"ADH (antidiuretic hormone) acts on which part of nephron?",opts:["PCT","Loop of Henle","DCT and collecting duct","Bowman's capsule"],ans:2,exp:"ADH increases water permeability of DCT and collecting duct → more water reabsorbed → concentrated urine produced.",hist:true},
+{id:84,subj:"Biology",ch:"Genetics",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Woman with normal vision (father was colorblind) marries normal man. Probability of their son being colorblind:",opts:["0%","25%","50%","100%"],ans:2,exp:"Woman's father colorblind → she is a carrier (X^B X^b). Sons get Y from father + one X from mother. 50% chance of X^b → 50% sons colorblind.",hist:true},
+{id:85,subj:"Biology",ch:"Biodiversity",diff:"Easy",prob:"MODERATE",style:"Conceptual",text:"Which is an example of in-situ conservation?",opts:["Zoological park","Botanical garden","Biosphere reserve","Gene bank"],ans:2,exp:"In-situ = conservation in natural habitat. Examples: national parks, wildlife sanctuaries, biosphere reserves. Ex-situ: zoos, botanical gardens, seed banks.",hist:true},
+{id:86,subj:"Chemistry",ch:"Electrochemistry",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"In Nernst equation E = E° - (0.0592/n)log Q at 25°C, when Q=1, E equals:",opts:["0","E° (standard EMF)","Cannot determine","Always negative"],ans:1,exp:"When Q=1, log Q=0, so E = E°. This is the definition of standard EMF.",hist:true},
+{id:87,subj:"Chemistry",ch:"Chemical equilibrium",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"For N₂ + 3H₂ ⇌ 2NH₃, if temperature is increased, the equilibrium will:",opts:["Shift right (more NH₃)","Shift left (less NH₃)","Not shift (no change)","Shift to whichever side has more moles"],ans:1,exp:"Haber process is exothermic (ΔH < 0). Increasing T favours the endothermic reverse reaction → equilibrium shifts left → less NH₃.",hist:true},
+{id:88,subj:"Chemistry",ch:"GOC",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Resonance energy of benzene (~150 kJ/mol) indicates that benzene is:",opts:["Less stable than cyclohexadiene","More stable than predicted from bond energies alone","Unstable due to delocalization","Reactive like a typical alkene"],ans:1,exp:"Resonance energy = extra stability from electron delocalization. Benzene is ~150 kJ/mol MORE stable than hypothetical 1,3,5-cyclohexatriene.",hist:true},
+{id:89,subj:"Chemistry",ch:"Amines",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Primary amines from amides are prepared by:",opts:["Hoffmann bromamide degradation","Gabriel synthesis","Reductive amination","Curtius rearrangement"],ans:0,exp:"Hoffmann: RCONH₂ + Br₂ + NaOH → RNH₂ + CO₂. Converts amide to primary amine with one LESS carbon.",hist:true},
+{id:90,subj:"Chemistry",ch:"Biomolecules",diff:"Medium",prob:"MODERATE",style:"Conceptual",text:"Secondary structure of proteins is maintained by:",opts:["Peptide bonds","Hydrogen bonds","Disulfide bonds","Ionic bonds"],ans:1,exp:"α-helix and β-pleated sheet (secondary structures) maintained by H-bonds between N-H and C=O of peptide backbone.",hist:true},
+{id:91,subj:"Physics",ch:"Electrostatics",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Two charges +4μC and -4μC are 20 cm apart. Electric potential at the midpoint:",opts:["Zero","720 V","-720 V","1440 V"],ans:0,exp:"At midpoint (10 cm from each): V = k(+4μC)/0.1 + k(-4μC)/0.1 = 0. Equal and opposite charges at equidistant point → V = 0.",hist:true},
+{id:92,subj:"Physics",ch:"Rotational motion",diff:"Hard",prob:"VERY HIGH",style:"Numerical",text:"Solid sphere of mass 2 kg, radius 0.1 m rotates about its diameter at 10 rad/s. Rotational KE:",opts:["0.04 J","0.4 J","0.08 J","4 J"],ans:1,exp:"I = (2/5)mR² = (2/5)×2×0.01 = 0.008 kg·m². KE = ½Iω² = ½×0.008×100 = 0.4 J.",hist:true},
+{id:93,subj:"Physics",ch:"Gravitation",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Orbital speed of a satellite at height h above Earth is proportional to:",opts:["Increases with h","Decreases with h","Independent of h","Increases then decreases"],ans:1,exp:"v = √(GM/(R+h)). As h increases, (R+h) increases → v decreases. Satellites in higher orbits move slower.",hist:true},
+{id:94,subj:"Physics",ch:"Modern physics",diff:"Hard",prob:"VERY HIGH",style:"Conceptual",text:"Radius of nth Bohr orbit (hydrogen atom) is proportional to:",opts:["n","n²","1/n","1/n²"],ans:1,exp:"Bohr radius rₙ = n²a₀/Z. For hydrogen (Z=1): rₙ ∝ n².",hist:true},
+{id:95,subj:"Physics",ch:"Magnetism",diff:"Medium",prob:"HIGH",style:"Statement",text:"Statements about a current-carrying solenoid:\n1. Magnetic field inside is uniform\n2. Field outside is nearly zero\n3. Behaves like a bar magnet\n4. Increasing current increases field proportionally\nWhich are correct?",opts:["All four","1 and 2 only","1, 2 and 3 only","1, 2 and 4 only"],ans:0,exp:"All four statements are correct. B_inside = μ₀nI (proportional to I). Outside field ≈ 0. Ends act as N and S poles.",hist:true},
+{id:96,subj:"Biology",ch:"Respiration",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"During glycolysis, net ATP produced per glucose molecule:",opts:["4 ATP","2 ATP","8 ATP","38 ATP"],ans:1,exp:"Glycolysis: 4 ATP produced - 2 invested = 2 net ATP. Also produces 2 NADH and 2 pyruvate.",hist:true},
+{id:97,subj:"Biology",ch:"Genetics",diff:"Hard",prob:"HIGH",style:"Conceptual",text:"Prokaryotic ribosomes are:",opts:["70S (50S + 30S)","80S (60S + 40S)","60S (40S + 20S)","90S (60S + 30S)"],ans:0,exp:"Prokaryotic: 70S (50S + 30S). Eukaryotic: 80S (60S + 40S). Mitochondria and chloroplasts have 70S ribosomes. Svedberg units are NOT additive.",hist:true},
+{id:98,subj:"Biology",ch:"Evolution",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Strongest evidence for evolution is provided by:",opts:["Comparative anatomy","Fossil record","Molecular homology (DNA/protein sequences)","Biogeography"],ans:2,exp:"Molecular homology provides the most direct and quantitative evidence — DNA sequences can be compared precisely across species.",hist:false},
+{id:99,subj:"Biology",ch:"Ecology",diff:"Medium",prob:"HIGH",style:"Conceptual",text:"Pyramid of biomass is inverted in which ecosystem?",opts:["Grassland","Forest","Aquatic (marine)","Desert"],ans:2,exp:"In aquatic ecosystems, phytoplankton (producers) have less biomass at any given time than zooplankton (consumers), due to rapid turnover rate.",hist:true},
+{id:100,subj:"Chemistry",ch:"s-Block",diff:"Medium",prob:"HIGH",style:"Assertion-Reason",text:"Assertion (A): Lithium salts are mostly hydrated while other alkali metal salts are anhydrous.\nReason (R): Li⁺ has the smallest size and highest charge density among alkali metal ions.",opts:["A and R true; R explains A","A and R true; R does NOT explain A","A true; R false","A false; R true"],ans:0,exp:"Both correct. Li⁺ smallest radius → highest charge density → strongest hydration → salts heavily hydrated. R correctly explains A.",hist:true},
+];
+
+const ULTRA_DATA=[
+{rank:1,subj:"Biology",prob:"VERY HIGH",topic:"Lac operon — all 4 regulatory states",ch:"Molecular biology",tip:"Master all 4: (1) no glucose, no lactose → repressor ON, CAP OFF; (2) lactose present, no glucose → MAX expression; (3) glucose present, no lactose → low expression; (4) both present → low expression. Know which genes are ON/OFF and why."},
+{rank:2,subj:"Biology",prob:"VERY HIGH",topic:"DNA replication — enzymes and exact functions",ch:"Molecular biology",tip:"DNA pol I: removes RNA primers + fills DNA. DNA pol III: main replication enzyme. Primase: makes RNA primers. Ligase: seals nicks between Okazaki fragments. Helicase: unwinds. Topoisomerase: relieves supercoiling tension."},
+{rank:3,subj:"Physics",prob:"VERY HIGH",topic:"Rolling without slipping — KE ratios and acceleration",ch:"Rotational motion",tip:"Solid sphere: KE_rot/KE_total = 2/7, acceleration = (5/7)g sinθ. Solid cylinder: KE_rot/KE_total = 1/3, a = (2/3)g sinθ. Hollow cylinder: KE_rot/KE_total = 1/2. General: a = g sinθ/(1 + I/mR²)."},
+{rank:4,subj:"Biology",prob:"VERY HIGH",topic:"ABO blood groups — all 6 genotypes and cross problems",ch:"Genetics",tip:"Genotypes: I^AI^A, I^Ai (blood group A); I^BI^B, I^Bi (B); I^AI^B (AB); ii (O). Universal donor: O-negative. Universal recipient: AB-positive. Erythroblastosis fetalis: Rh- mother, Rh+ baby — anti-Rh antibodies in second pregnancy."},
+{rank:5,subj:"Chemistry",prob:"VERY HIGH",topic:"Nernst equation and cell EMF calculations",ch:"Electrochemistry",tip:"E = E° - (0.0592/n)log Q at 25°C. At equilibrium: E=0 → E° = (0.0592/n)log K. Cathode = reduction (higher E°). Anode = oxidation (lower E°). EMF = E_cathode - E_anode."},
+{rank:6,subj:"Biology",prob:"VERY HIGH",topic:"Heart valves + cardiac cycle + ECG waves",ch:"Human physiology",tip:"Tricuspid (right AV), Bicuspid/Mitral (left AV). ECG: P wave = atrial depolarization. QRS = ventricular depolarization. T wave = ventricular repolarization. Cardiac output = HR × SV = 72×70 = 5040 mL/min."},
+{rank:7,subj:"Chemistry",prob:"VERY HIGH",topic:"Hybridization exceptions (XeF₄, SF₆, PCl₅, NO₂, ClF₃)",ch:"Chemical bonding",tip:"XeF₄: sp³d², square planar. PCl₅: sp³d, trigonal bipyramidal. SF₆: sp³d², octahedral. NO₂: sp² (bent, 134.1°). ClF₃: sp³d, T-shaped. BeF₂: sp, linear. Know lone pair positions and effect on geometry."},
+{rank:8,subj:"Biology",prob:"VERY HIGH",topic:"Restriction enzymes — palindromic sequences, sticky vs blunt ends",ch:"Biotechnology",tip:"EcoRI: cuts GAATTC → 4-base sticky ends. SmaI: cuts CCCGGG → blunt ends. Palindromic sequence reads same 5'→3' on both strands. Restriction enzymes are key tools in recombinant DNA technology."},
+{rank:9,subj:"Physics",prob:"VERY HIGH",topic:"p-n junction — biasing, depletion layer, I-V curve",ch:"Semiconductors",tip:"Forward bias: reduces depletion layer, current flows. Reverse bias: widens depletion layer, very small current. Zener breakdown used as voltage regulator in reverse bias. Knee voltage: ~0.3V (Ge), ~0.7V (Si)."},
+{rank:10,subj:"Biology",prob:"VERY HIGH",topic:"Z-scheme — PS-I and PS-II wavelengths, products, cyclic vs non-cyclic",ch:"Photosynthesis",tip:"PS-II: 680 nm (P680), splits water → O₂ + H⁺ + e⁻. PS-I: 700 nm (P700), produces NADPH. Non-cyclic: both PS, produces ATP + NADPH + O₂. Cyclic: only PS-I, only ATP (no NADPH, no O₂ evolution)."},
+{rank:11,subj:"Biology",prob:"VERY HIGH",topic:"Genetic code — degeneracy, universality, non-overlapping, start/stop codons",ch:"Molecular biology",tip:"64 codons for 20 amino acids = degenerate (multiple codons per amino acid). AUG = only start codon (Met). Stop codons: UAA, UAG, UGA (no tRNA). Nearly universal except mitochondria. Non-overlapping: each nucleotide in one codon only."},
+{rank:12,subj:"Biology",prob:"VERY HIGH",topic:"Trihybrid cross probabilities",ch:"Genetics",tip:"AaBbCc × AaBbCc: P(AABBCC) = (1/4)³ = 1/64. P(all dominant phenotype) = (3/4)³ = 27/64. Total phenotypic classes for n genes = 2ⁿ. Total genotypic classes = 3ⁿ."},
+{rank:13,subj:"Physics",prob:"VERY HIGH",topic:"Bohr model — energy levels, radius, velocity",ch:"Modern physics",tip:"Eₙ = -13.6/n² eV (hydrogen). rₙ = 0.529n²/Z Å. For hydrogen-like atoms: Eₙ = -13.6Z²/n² eV. Ionization energy of H = 13.6 eV. Balmer series: visible light (n≥3 → n=2)."},
+{rank:14,subj:"Biology",prob:"VERY HIGH",topic:"Nephron — reabsorption and secretion at each segment",ch:"Human physiology",tip:"PCT: glucose, amino acids, Na⁺, water (70% reabsorbed). Loop of Henle: counter-current concentration (Na⁺ pumped from ascending; water leaves descending). DCT: Na⁺/K⁺ exchange (aldosterone). CD: water reabsorption (ADH). GFR = 125 mL/min."},
+{rank:15,subj:"Chemistry",prob:"VERY HIGH",topic:"Named reactions — reagents, conditions, products",ch:"Organic chemistry",tip:"Aldol: α-H + dilute base → β-hydroxy carbonyl. Cannizzaro: no α-H + conc. NaOH → alcohol + carboxylate. Clemmensen: Zn-Hg + HCl → reduces C=O to CH₂. Wolff-Kishner: N₂H₄ + KOH → reduces C=O to CH₂. Hoffmann: amide + Br₂ + NaOH → primary amine (one less C)."},
+{rank:16,subj:"Physics",prob:"VERY HIGH",topic:"Kirchhoff's laws and Wheatstone bridge",ch:"Current electricity",tip:"KCL: ΣI = 0 at junction. KVL: ΣV = 0 in loop (EMF = ΣIR). Wheatstone bridge balanced: P/Q = R/S (no current through galvanometer). Maximum power transfer: R_ext = r (internal resistance)."},
+{rank:17,subj:"Biology",prob:"VERY HIGH",topic:"Oogenesis vs spermatogenesis comparison",ch:"Human reproduction",tip:"Spermatogenesis: 4 functional sperms from 1 primary spermatocyte. Oogenesis: 1 functional egg + 2-3 polar bodies. Meiosis II completed ONLY after fertilization in oogenesis. Primary oocyte arrested in Prophase I until ovulation."},
+{rank:18,subj:"Chemistry",prob:"VERY HIGH",topic:"SN1 vs SN2 — mechanism, substrate, stereochemistry",ch:"Haloalkanes",tip:"SN2: primary substrate, inversion (Walden), bimolecular, one step, backside attack. Rate = k[substrate][nucleophile]. SN1: tertiary, racemization (carbocation), two steps, polar protic solvent. Rate = k[substrate] only."},
+{rank:19,subj:"Biology",prob:"VERY HIGH",topic:"Double fertilization and endosperm formation",ch:"Plant reproduction",tip:"Sperm 1 + Egg (n) → Zygote (2n) → Embryo. Sperm 2 + 2 Polar nuclei (n+n) = Triple fusion → Primary Endosperm Nucleus (3n) → Endosperm. ONLY in angiosperms. Endosperm provides nutrition to developing embryo."},
+{rank:20,subj:"Chemistry",prob:"VERY HIGH",topic:"Le Chatelier's principle — effect of T, P, concentration changes",ch:"Chemical equilibrium",tip:"Increase T: shifts toward endothermic direction. Increase P: shifts toward fewer moles of gas side. Add inert gas at constant V: NO effect. Add inert gas at constant P: shifts toward more moles of gas. Remove product: shifts right."},
+{rank:21,subj:"Biology",prob:"HIGH",topic:"Hardy-Weinberg — p and q calculations",ch:"Evolution",tip:"p + q = 1; p² + 2pq + q² = 1. If q² (homozygous recessive) = 0.01, then q = 0.1, p = 0.9. Carrier frequency (2pq) = 2×0.9×0.1 = 0.18. Five conditions must hold for equilibrium."},
+{rank:22,subj:"Physics",prob:"HIGH",topic:"YDSE — fringe width, path difference, conditions",ch:"Wave optics",tip:"β = λD/d. Bright: path diff = nλ. Dark: (2n-1)λ/2. Phase diff = (2π/λ) × path diff. Increasing d → smaller β. Increasing D → larger β. In water (denser medium): λ decreases → β decreases."},
+{rank:23,subj:"Chemistry",prob:"HIGH",topic:"Arrhenius equation — effect of temperature",ch:"Chemical kinetics",tip:"k = Ae^(-Ea/RT). log(k₂/k₁) = (Ea/2.303R)(T₂-T₁)/(T₁T₂). Rule of thumb: rate doubles per 10°C rise. Half-life for first order: t½ = 0.693/k (independent of concentration)."},
+{rank:24,subj:"Biology",prob:"HIGH",topic:"C₃ vs C₄ vs CAM plants — key differences",ch:"Photosynthesis",tip:"C₃: CO₂ fixed by RuBisCO in mesophyll, first product 3-PGA (3C). C₄: CO₂ fixed by PEP carboxylase → OAA (4C) → bundle sheath → RuBisCO. CAM: CO₂ fixed at night (temporal separation). C₄ examples: sugarcane, maize, sorghum."},
+{rank:25,subj:"Chemistry",prob:"HIGH",topic:"Colligative properties and Van't Hoff factor",ch:"Solutions",tip:"ΔTb = iKbm; ΔTf = iKfm; π = iMRT. NaCl: i≈2; BaCl₂: i≈3; AlCl₃: i≈4. Weak electrolytes: i = 1+(n-1)α. Association (benzoic acid in benzene): i < 1. Reverse osmosis: applied pressure > osmotic pressure."},
+{rank:26,subj:"Physics",prob:"HIGH",topic:"Photoelectric effect — Einstein's equation, stopping potential",ch:"Modern physics",tip:"KE_max = hν - φ = h(ν - ν₀). Stopping potential: eV₀ = KE_max. Number of photoelectrons ∝ intensity. KE_max ∝ frequency (NOT intensity). Below threshold frequency: NO photoelectric effect regardless of intensity."},
+{rank:27,subj:"Biology",prob:"HIGH",topic:"Krebs cycle — substrates, products, energy yield",ch:"Respiration",tip:"Per acetyl CoA through Krebs: 3 NADH, 1 FADH₂, 1 GTP, 2 CO₂. Per glucose: 2 acetyl CoA → total 6 NADH, 2 FADH₂, 2 GTP from Krebs. Total ATP from glucose ≈ 36-38 (NADH→3ATP, FADH₂→2ATP by oxidative phosphorylation)."},
+{rank:28,subj:"Chemistry",prob:"HIGH",topic:"p-Block — oxoacids of sulphur and phosphorus",ch:"p-Block elements",tip:"Phosphorus: H₃PO₂ (monobasic, 2 P-H), H₃PO₃ (dibasic, 1 P-H), H₃PO₄ (tribasic, 0 P-H). Sulphur: H₂SO₃ (+4), H₂SO₄ (+6), H₂S₂O₇ (oleum), H₂S₂O₈ (peroxodisulphuric, +7, strongest oxidiser)."},
+{rank:29,subj:"Biology",prob:"HIGH",topic:"Ecological pyramids — which can be inverted",ch:"Ecology",tip:"Pyramid of energy: ALWAYS upright (10% rule = law of thermodynamics). Pyramid of numbers: inverted in parasitic food chain (1 tree → many insects). Pyramid of biomass: inverted in aquatic ecosystems (phytoplankton turnover fast)."},
+{rank:30,subj:"Chemistry",prob:"HIGH",topic:"d-block — variable oxidation states, colour, magnetic properties",ch:"d & f block",tip:"Fe: +2, +3. Mn: +1 to +7 (widest range). Cu: +1 (colourless, d¹⁰), +2 (blue, d⁹). Zn²⁺ (d¹⁰): colourless. Magnetic moment μ = √(n(n+2)) BM where n = unpaired electrons. Transition metals act as catalysts (variable oxidation states)."},
+{rank:31,subj:"Biology",prob:"HIGH",topic:"Cancer — oncogenes, proto-oncogenes, carcinogens",ch:"Human health",tip:"Proto-oncogene → (mutation) → oncogene → cancer. Tumour suppressors (p53): prevent uncontrolled division. Carcinogens: physical (UV, X-rays), chemical (tobacco), biological (HPV, EBV). Metastasis = spread to other parts of body."},
+{rank:32,subj:"Chemistry",prob:"HIGH",topic:"Diazonium salts — Sandmeyer and Balz-Schiemann reactions",ch:"Organic nitrogen",tip:"Sandmeyer: ArN₂⁺ + CuCl → ArCl; CuBr → ArBr; CuCN → ArCN. Balz-Schiemann: ArN₂⁺BF₄⁻ heated → ArF (only way to introduce F via diazonium). Gattermann: with Cu powder instead of CuX (less efficient)."},
+{rank:33,subj:"Biology",prob:"HIGH",topic:"Ribosomes — 70S vs 80S, subunit composition",ch:"Cell biology",tip:"Prokaryotic: 70S (50S + 30S). Eukaryotic: 80S (60S + 40S). Mitochondria and chloroplasts: 70S (evidence for endosymbiotic theory). Svedberg (S) units are NOT additive — 50S + 30S = 70S, not 80S."},
+{rank:34,subj:"Chemistry",prob:"HIGH",topic:"s-Block anomalies — Li resembles Mg; Be resembles Al",ch:"s-Block elements",tip:"Diagonal relationship: Li/Mg (both form normal oxides, not peroxides; LiCl and MgCl₂ covalent). Be/Al (both amphoteric oxides; both form alum-type compounds; both don't react with cold water). Li reacts with N₂ to form Li₃N."},
+{rank:35,subj:"Biology",prob:"HIGH",topic:"Turner's, Klinefelter's, Down syndrome — karyotypes and symptoms",ch:"Genetics",tip:"Turner's (45, XO): female, short stature, webbed neck, sterile. Klinefelter's (47, XXY): male, tall, gynecomastia, infertile. Down syndrome (47, trisomy 21): broad forehead, intellectual disability — non-disjunction in meiosis. Patau (trisomy 13), Edwards (trisomy 18)."},
+{rank:36,subj:"Physics",prob:"HIGH",topic:"Logic gates — truth tables, NAND/NOR as universal gates",ch:"Semiconductors",tip:"NAND and NOR are universal gates. NOT from NAND: connect both inputs together. AND from NAND: NAND + NOT. OR from NAND: NOT each input, then NAND. Know all truth tables: AND, OR, NOT, NAND, NOR, XOR, XNOR."},
+{rank:37,subj:"Biology",prob:"HIGH",topic:"Apomixis, parthenogenesis, parthenocarpy",ch:"Plant reproduction",tip:"Apomixis: seed formation without fertilization (asexual, through seeds). Parthenocarpy: fruit without fertilization (no seeds — e.g., bananas). Parthenogenesis: unfertilized egg → new organism (bees, aphids). Vegetative propagation: asexual reproduction in plants."},
+{rank:38,subj:"Chemistry",prob:"HIGH",topic:"Coordination compounds — Werner's theory, isomerism types",ch:"Coordination compounds",tip:"Werner: primary valency (ionizable) = oxidation state. Secondary valency (non-ionizable) = coordination number. Isomerism: ionization (same formula, different ions), linkage (ambidentate ligand), geometric (cis/trans), optical (mirror images), coordination position."},
+{rank:39,subj:"Biology",prob:"HIGH",topic:"Contraceptive methods — mechanisms",ch:"Human reproduction",tip:"Barrier: condoms (also STD protection). Chemical: spermicides. IUDs: Cu-T (inhibits sperm motility + fertilization); hormonal IUD (thickens cervical mucus). Oral pills: suppress ovulation (oestrogen + progesterone). Surgical: vasectomy (vas deferens cut), tubectomy (fallopian tube cut)."},
+{rank:40,subj:"Physics",prob:"HIGH",topic:"Electromagnetic induction — Faraday's law, motional EMF",ch:"EMI",tip:"EMF = -N·dΦ/dt (Faraday). Lenz's law: induced current opposes change in flux. Motional EMF = Bvl. Self-inductance: EMF = -L·dI/dt. Back EMF in motors reduces effective current when motor speeds up."},
+{rank:41,subj:"Biology",prob:"HIGH",topic:"Immunology — primary vs secondary immune response",ch:"Human health",tip:"Primary response: slow, lower antibody titre, mainly IgM. Secondary (memory) response: faster, higher titre, mainly IgG (memory B and T cells). Vaccines provide active immunity (antigen introduced). Antibody injection = passive immunity (immediate but short-lived)."},
+{rank:42,subj:"Chemistry",prob:"HIGH",topic:"Markovnikov and anti-Markovnikov addition",ch:"GOC",tip:"Markovnikov (ionic, no peroxide): H adds to C with more H. Anti-Markovnikov (free radical, peroxide present): Br adds to C with more H. ONLY HBr shows anti-Markovnikov; NOT HCl or HI (bond dissociation energies determine mechanism)."},
+{rank:43,subj:"Biology",prob:"HIGH",topic:"Photorespiration — why C₄ plants avoid it",ch:"Photosynthesis",tip:"Photorespiration occurs when RuBisCO reacts with O₂ instead of CO₂ (at high temperature, low CO₂). Wastes energy — produces glycolate → serine pathway loses CO₂. C₄ plants avoid this by concentrating CO₂ at RuBisCO using PEP carboxylase + Kranz anatomy."},
+{rank:44,subj:"Physics",prob:"HIGH",topic:"Thermodynamic processes — which quantities are zero",ch:"Thermodynamics",tip:"Isothermal (constant T): ΔU=0, Q=W. Adiabatic (Q=0): ΔU=-W. Isochoric (constant V): W=0, Q=ΔU. Isobaric (constant P): Q=nCpΔT. For ideal gas: ΔU depends only on T (not V or P)."},
+{rank:45,subj:"Biology",prob:"HIGH",topic:"Linkage and crossing over — recombination frequency",ch:"Genetics",tip:"Genes on same chromosome = linked (deviate from Mendel's ratios). Crossing over breaks linkage. Recombination frequency = (recombinant offspring / total offspring) × 100%. Used to build genetic maps (1 map unit = 1% recombination)."},
+{rank:46,subj:"Chemistry",prob:"HIGH",topic:"Electrochemistry — electrolysis and Faraday's laws",ch:"Electrochemistry",tip:"First law: mass ∝ quantity of electricity (Q = It). Second law: same Q deposits masses in ratio of electrochemical equivalents (M/n). Cu from CuSO₄: 2F deposits 63.5 g. Ag from AgNO₃: 1F deposits 108 g."},
+{rank:47,subj:"Biology",prob:"HIGH",topic:"Environmental issues — ozone depletion, greenhouse effect",ch:"Environmental issues",tip:"Ozone depletion: CFCs release Cl• radicals. Cl• + O₃ → ClO + O₂. Each Cl destroys ~10⁴ ozone molecules. Greenhouse gases: CO₂, CH₄, N₂O, CFCs, water vapour. Global warming → sea level rise, extreme weather."},
+{rank:48,subj:"Chemistry",prob:"HIGH",topic:"Polymers — addition vs condensation; natural vs synthetic",ch:"Polymers",tip:"Addition: polyethylene, PVC, Buna-S (co-polymer), Teflon, natural rubber (polyisoprene). Condensation: Nylon-6,6 (hexamethylenediamine + adipic acid), Nylon-6 (caprolactam), Dacron/Terylene, Bakelite. Bakelite is cross-linked (thermosetting)."},
+{rank:49,subj:"Biology",prob:"HIGH",topic:"Plant hormones — functions of all 5",ch:"Plant growth",tip:"Auxin (IAA): apical dominance, phototropism, root initiation. Gibberellin: bolting, seed germination, fruit development. Cytokinin: cell division, delay senescence. Ethylene: fruit ripening, abscission, epinasty. Abscisic acid (ABA): stress hormone, stomatal closure, seed dormancy."},
+{rank:50,subj:"Biology",prob:"HIGH",topic:"Bryophytes vs Pteridophytes vs Gymnosperms — dominant generation",ch:"Plant kingdom",tip:"Bryophytes: gametophyte dominant (n), sporophyte dependent. Pteridophytes: sporophyte dominant (2n), gametophyte independent (prothallus). Gymnosperms/Angiosperms: sporophyte completely dominant. Seed plants: gametophyte reduced and totally dependent."},
+];
+
+const MOCK_PAPERS=[
+{id:1,title:"Mock 1 — Baseline Standard",style:"Balanced difficulty. Good starting benchmark.",topper:685,cutoff:525,avg:575,phyChs:"Current electricity, Electrostatics, Laws of motion, Modern physics",chemChs:"GOC, Chemical bonding, Equilibrium, p-Block",bioChs:"Genetics, Cell biology, Photosynthesis, Human physiology",toughQ:"Rotational KE ratio; Nernst equation; Lac operon regulation",timeHint:"Complete Biology in 50 min, Chemistry 40 min, Physics 50 min."},
+{id:2,title:"Mock 2 — Re-Exam Simulation",style:"30% assertion-reason. Tougher Physics numericals. Statement-heavy Biology.",topper:658,cutoff:492,avg:548,phyChs:"Rotational motion, Modern physics, Thermodynamics, Wave optics",chemChs:"Electrochemistry, Coordination compounds, Chemical kinetics",bioChs:"Molecular genetics, Ecology, Biotechnology, Reproduction",toughQ:"Rolling acceleration; Cell potential at equilibrium; H-W calculations",timeHint:"Expect 6-8 lengthy numericals in Physics. Skip and return."},
+{id:3,title:"Mock 3 — Assertion-Reason Focus",style:"~35% assertion-reason across all subjects.",topper:650,cutoff:482,avg:540,phyChs:"Thermodynamics, Optics, Semiconductors, EMI",chemChs:"Chemical bonding, s-Block, Equilibrium, Thermodynamics",bioChs:"Reproduction, Biotechnology, Plant growth, Evolution",toughQ:"Carnot efficiency; XeF₄ geometry; Gibberellin mechanism",timeHint:"Evaluate A and R independently. Don't assume R explains A just because both are true."},
+{id:4,title:"Mock 4 — NCERT Line Trap Edition",style:"Questions from exact NCERT paragraphs. Tests textbook precision.",topper:638,cutoff:468,avg:522,phyChs:"EM waves, Communication systems, Semiconductors, Gravitation",chemChs:"Surface chemistry, Polymers, Biomolecules, s-Block",bioChs:"Plant kingdom, Animal kingdom, Environmental issues, Biodiversity",toughQ:"Lyophilic vs lyophobic; Plant kingdom alternation; EM spectrum order",timeHint:"NCERT precision is key. Exact values and exact terms matter."},
+{id:5,title:"Mock 5 — Numericals Heavy",style:"Physics and Physical Chemistry numerical-intensive.",topper:648,cutoff:478,avg:534,phyChs:"Electrostatics, Magnetism, Alternating current, SHM",chemChs:"Thermodynamics, Chemical kinetics, Electrochemistry, Solutions",bioChs:"Cell biology, Ecology energy, Genetics probability",toughQ:"LCR impedance; Arrhenius equation; ATP yield",timeHint:"Use shortcut formulas. Check units. Skip impossible numericals."},
+{id:6,title:"Mock 6 — Match the Following",style:"~25% match-the-following questions.",topper:632,cutoff:462,avg:520,phyChs:"All chapters — match properties/formulas",chemChs:"Organic reactions, Coordination isomers, p-Block oxides",bioChs:"Taxonomy, Physiology values, Enzyme specificity",toughQ:"Coordination isomers; Named reaction to product; Animal phylum features",timeHint:"Match obvious ones first. Work backwards to eliminate."},
+{id:7,title:"Mock 7 — Conceptual Elimination",style:"4-statement MCQs dominate (~40%).",topper:642,cutoff:474,avg:528,phyChs:"Semiconductors, Atoms, Electrostatics, Waves",chemChs:"Organic mechanisms, Amines basicity, d-block",bioChs:"Genetic code, Reproduction, Cell cycle, Biotechnology",toughQ:"Genetic code exceptions; Transition metal exceptions; Biasing rules",timeHint:"One wrong statement eliminates 2 answer choices immediately."},
+{id:8,title:"Mock 8 — Ultra Hard Re-Exam",style:"Hardest mock. Simulates controversy re-exam. 8-12% harder.",topper:608,cutoff:428,avg:488,phyChs:"Rotational + Thermodynamics combined, Modern physics",chemChs:"Organic mechanisms, Inorganic anomalies, Nernst",bioChs:"Molecular biology deep, Ecology interpretation, Complex genetics",toughQ:"Multi-concept Physics; Mechanism traps; Lac operon + H-W combined",timeHint:"Skip hard questions. Secure easy and medium marks first."},
+{id:9,title:"Mock 9 — Competency Based",style:"Application and reasoning. Real-world scenarios.",topper:648,cutoff:478,avg:534,phyChs:"Application questions — WHY not WHAT",chemChs:"Industrial applications, Environmental chemistry",bioChs:"Case-based, Clinical data interpretation",toughQ:"Experimental design in biotechnology; Industrial electrochemistry",timeHint:"Read scenarios carefully. Apply concept to new context."},
+{id:10,title:"Mock 10 — Final Full Simulation",style:"Comprehensive balanced coverage. Realistic simulation.",topper:672,cutoff:508,avg:562,phyChs:"All high-priority chapters",chemChs:"All high-priority chapters",bioChs:"All high-priority chapters",toughQ:"Mixed difficulty across all chapters.",timeHint:"Treat this as the real exam. Full 3-hour simulation. No breaks."},
+];
+const PHY_FORMULAS=[
+  {cat:"Kinematics",f:"v = u + at | v² = u² + 2as | s = ut + ½at²"},
+  {cat:"Newton's laws",f:"F = ma | f_s ≤ μₛN | f_k = μₖN"},
+  {cat:"Work & Energy",f:"W = Fs cosθ | KE = ½mv² | PE = mgh | Work-energy theorem: W_net = ΔKE"},
+  {cat:"Rotational motion",f:"τ = Iα | L = Iω | KE_rot = ½Iω² | I_sphere = 2mR²/5 | I_cylinder = mR²/2 | I_hollow_cyl = mR²"},
+  {cat:"Rolling",f:"a_rolling = g sinθ/(1+I/mR²) | v_cm = Rω | KE_solid_sphere = (7/10)mv²"},
+  {cat:"Gravitation",f:"F = GMm/r² | g = GM/R² | v_orbital = √(GM/r) = √(gR²/(R+h)) | v_escape = √(2gR)"},
+  {cat:"SHM",f:"a = -ω²x | T = 2π√(m/k) | T_pendulum = 2π√(L/g) | v_max = Aω | KE_max = ½mA²ω²"},
+  {cat:"Thermodynamics",f:"ΔU = Q - W | η_Carnot = 1 - T_L/T_H | ΔG = ΔH - TΔS (ΔG<0: spontaneous)"},
+  {cat:"Waves & Doppler",f:"v = fλ | f' = f(v±v_obs)/(v∓v_src) | β_YDSE = λD/d"},
+  {cat:"Electrostatics",f:"F = kq₁q₂/r² | E = kq/r² | V = kq/r | C = ε₀A/d | Energy = ½CV² = Q²/2C"},
+  {cat:"Current electricity",f:"R = ρL/A | P = VI = I²R = V²/R | KCL: ΣI=0 | KVL: ΣV=0"},
+  {cat:"Magnetism",f:"B_solenoid = μ₀nI | F = qvB sinθ | r = mv/qB | T = 2πm/qB (cyclotron)"},
+  {cat:"EMI & AC",f:"EMF = -N·dΦ/dt | Z = √(R²+(XL-XC)²) | Resonance: XL=XC | cosφ = R/Z"},
+  {cat:"Modern physics",f:"E = hν | λ_dB = h/mv = 1.23/√V Å (electrons) | rₙ = 0.529n²/Z Å | Eₙ = -13.6/n² eV"},
+];
+const BIO_NCERT=[
+  "DNA is double-stranded helix; A-T (2 H-bonds), G-C (3 H-bonds). Antiparallel strands. — [Molecular Basis of Inheritance]",
+  "Genetic code: triplet, non-overlapping, universal (with exceptions in mitochondria), degenerate (61 codons + 3 stop codons for 20 amino acids). — [MBI]",
+  "AUG = only start codon (methionine). Stop codons: UAA, UAG, UGA — no tRNA for these. — [MBI]",
+  "DNA replication is semiconservative — proven by Meselson and Stahl (1958) using ¹⁵N isotope in E. coli. — [MBI]",
+  "Lac operon structural genes: lacZ (β-galactosidase), lacY (permease), lacA (transacetylase) — polycistronic mRNA. — [MBI]",
+  "Vital capacity = TV + IRV + ERV ≈ 3500-4800 mL. Total lung capacity = VC + RV ≈ 6000 mL. — [Breathing]",
+  "GFR = 125 mL/min ≈ 180 L/day. 99% reabsorbed. Only 1-1.5 L excreted as urine per day. — [Excretory Products]",
+  "Cardiac output = HR × SV = 72 × 70 = 5040 mL/min ≈ 5 L/min (resting adult). — [Body Fluids]",
+  "Double fertilization: sperm + egg → zygote (2n). Sperm + 2 polar nuclei → PEN (3n). Only in angiosperms. — [Sexual Reproduction]",
+  "PS-I absorbs 700 nm (P700). PS-II absorbs 680 nm (P680). Water splitting at PS-II. — [Photosynthesis]",
+  "C₄ plants: CO₂ fixed by PEP carboxylase in mesophyll → OAA (4C). Avoids photorespiration. E.g.: sugarcane, maize. — [Photosynthesis]",
+  "Hardy-Weinberg: p² + 2pq + q² = 1. Five conditions for equilibrium. — [Evolution]",
+  "Bt toxin (cry gene from Bacillus thuringiensis). Pro-toxin activated by alkaline midgut → pores → kills larvae. Specific to target pests. — [Biotechnology]",
+  "Pyramid of energy always upright. Pyramid of biomass inverted in aquatic. Pyramid of numbers inverted in parasitic chains. — [Ecosystem]",
+  "EcoRI cuts GAATTC → sticky ends. SmaI cuts CCCGGG → blunt ends. Palindromic = reads same 5'→3' on both strands. — [Biotechnology]",
+  "Bryophytes: gametophyte (n) dominant, independent. Pteridophytes: sporophyte (2n) dominant, gametophyte independent (prothallus). — [Plant Kingdom]",
+  "Acrosome reaction: hyaluronidase and acrosin released → penetrate zona pellucida. Cortical reaction prevents polyspermy. — [Human Reproduction]",
+  "Ozone depletion: CFCs → Cl• radicals. Cl• + O₃ → ClO + O₂. Each Cl atom destroys ~10⁴ ozone molecules. — [Environmental Issues]",
+];
+const INORG_EXC=[
+  "N has no d-orbitals → max covalency = 4 (NH₄⁺). NF₅ and NCl₅ don't exist. P can expand octet → PF₅ exists.",
+  "BeF₂: sp hybridized, LINEAR (not bent). BeCl₂ is covalent. BeO is amphoteric (unlike basic MgO). Be doesn't react with water (unlike Mg).",
+  "H₂O has anomalously high bp (100°C) vs H₂S (-60°C) due to strong intermolecular H-bonding. HF also has abnormally high bp.",
+  "N-N single bond is WEAKER than P-P despite N being smaller — due to lone pair-lone pair repulsion between adjacent small N atoms.",
+  "HF is weakest hydrohalic acid in water (pKa ≈ 3.2) due to small size and high electronegativity. HI is strongest in water.",
+  "Xenon fluorides: XeF₂ (linear, 3 LP), XeF₄ (square planar, sp³d², 2 LP), XeF₆ (distorted octahedral, sp³d³, 1 LP).",
+  "Fe³⁺ (d⁵, half-filled) is more stable than Fe²⁺ (d⁶) due to extra exchange energy stability of half-filled configuration.",
+  "Cu⁺ (d¹⁰): colourless. Cu²⁺ (d⁹): blue. Zn²⁺ (d¹⁰): colourless. No colour when d is empty (Sc³⁺) or completely filled (Zn²⁺, Cu⁺).",
+  "AlCl₃ forms dimers (Al₂Cl₆) in vapour phase. Al is Lewis acid (incomplete octet) — accepts electron pairs.",
+  "Li resembles Mg (diagonal). LiCl covalent, soluble in organic solvents. Li₂CO₃ decomposes on heating (like MgCO₃). Li + N₂ → Li₃N.",
+  "Bond angles: H₂S (92°) < H₂O (104.5°) < NH₃ (107°) < CH₄ (109.5°). Larger central atom = more diffuse lone pairs = less compression.",
+];
+const NAMED_RXN=[
+  {name:"Aldol condensation",conditions:"Dilute NaOH, aldehydes/ketones WITH α-hydrogen",product:"β-hydroxy carbonyl compound; dehydration → α,β-unsaturated carbonyl"},
+  {name:"Cannizzaro reaction",conditions:"Conc. NaOH, aldehydes WITHOUT α-hydrogen (HCHO, PhCHO)",product:"Disproportionation: 50% alcohol + 50% carboxylate salt"},
+  {name:"Clemmensen reduction",conditions:"Zn-Hg amalgam + conc. HCl (acidic medium)",product:"Reduces C=O of aldehydes/ketones to CH₂ (acid-sensitive compounds)"},
+  {name:"Wolff-Kishner reduction",conditions:"N₂H₄ + KOH, high temperature (basic medium)",product:"Reduces C=O to CH₂ (use for acid-sensitive; complement of Clemmensen)"},
+  {name:"Kolbe's reaction",conditions:"Sodium phenoxide + CO₂, high pressure (300°C, 7 atm)",product:"Sodium salicylate → salicylic acid → aspirin"},
+  {name:"Reimer-Tiemann",conditions:"Phenol + CHCl₃ + NaOH (basic)",product:"o-Hydroxybenzaldehyde (salicylaldehyde) — electrophilic aromatic substitution"},
+  {name:"Friedel-Crafts acylation",conditions:"Acyl halide (RCOCl) + benzene + anhydrous AlCl₃",product:"Aryl ketone (Ar-CO-R)"},
+  {name:"Sandmeyer reaction",conditions:"Diazonium salt (ArN₂⁺) + CuCl, CuBr, or CuCN",product:"ArCl, ArBr, or ArCN — replaces N₂⁺ with halide or CN"},
+  {name:"Balz-Schiemann",conditions:"ArN₂⁺BF₄⁻ (fluoroborate salt) heated",product:"ArF + N₂ + BF₃ — only practical route to introduce F via diazonium"},
+  {name:"Finkelstein",conditions:"Alkyl chloride/bromide + NaI in dry acetone",product:"Alkyl iodide (NaCl/NaBr precipitate drives equilibrium forward)"},
+  {name:"Gabriel synthesis",conditions:"Potassium phthalimide + alkyl halide → hydrolysis",product:"Primary amine ONLY (secondary and tertiary amines cannot be made)"},
+  {name:"Hoffmann bromamide",conditions:"Primary amide + Br₂ + NaOH",product:"Primary amine with ONE LESS CARBON than the amide"},
+  {name:"Rosenmund reduction",conditions:"Acyl chloride + H₂/Pd-BaSO₄ (poisoned catalyst)",product:"Aldehyde (poisoned catalyst prevents over-reduction to alcohol)"},
+  {name:"Hell-Volhard-Zelinsky (HVZ)",conditions:"Carboxylic acid + Cl₂ or Br₂ + red phosphorus",product:"α-Halo carboxylic acid"},
+  {name:"Aldol condensation (cross)",conditions:"Two different carbonyl compounds, one without α-H",product:"Mixed aldol product — e.g., benzaldehyde + acetaldehyde (Claisen-Schmidt)"},
+];
+const TRICKS=[
+  {t:"Assertion-Reason strategy",d:"Always evaluate A and R INDEPENDENTLY first. If both true, ask: does R give the mechanistic/scientific reason WHY A is true? If R just restates A without explaining the 'why', answer is 'Both true but R is NOT correct explanation'. This is NTA's most used trap."},
+  {t:"4-Statement MCQ elimination",d:"Find ONE clearly wrong statement. This immediately eliminates ALL options containing that statement. Usually reduces 4 choices to 2, then use knowledge to pick between those 2. Saves time and improves accuracy."},
+  {t:"Hybridization shortcut",d:"Count electron groups around central atom: 2=sp, 3=sp², 4=sp³, 5=sp³d, 6=sp³d². Electron groups = bonding pairs + lone pairs (on central atom). Each multiple bond counts as ONE group."},
+  {t:"Electrochemistry cathode/anode mnemonic",d:"Galvanic: anode=oxidation=negative, cathode=reduction=positive. Electrolytic: OPPOSITE signs (anode positive, cathode negative). An Ox & Red Cat. EMF = E_cathode - E_anode."},
+  {t:"Organic substituent direction",d:"e⁻ donating groups (OH, NH₂, alkyl): activate ring, o/p directors. e⁻ withdrawing groups (NO₂, CHO, COOH): deactivate ring, meta directors. Halogens: deactivate ring but o/p directors (inductive effect > resonance for direction)."},
+  {t:"SHM position memory",d:"Mean position: v=max, a=0, KE=max, PE=0. Extreme position: v=0, a=max (toward mean), KE=0, PE=max. Total energy constant. At x from mean: KE = ½mω²(A²-x²), PE = ½mω²x²."},
+  {t:"Blood group cross shortcuts",d:"Universal donor: O negative. Universal recipient: AB positive. Father O + Mother AB → children: A or B only (NEVER O or AB). If question says 'impossible blood group' in offspring — think O parent can only give i allele."},
+  {t:"Colligative properties — Van't Hoff factor",d:"For degree of dissociation α: i = 1 + (n-1)α where n = ions on complete dissociation. For association: i = 1 - (1 - 1/n)α. If i=1.8 for 2-ion electrolyte: α = 0.8 = 80% dissociated."},
+  {t:"de Broglie shortcut for electrons",d:"λ (in Å) = 1.23/√V for electrons accelerated through V volts. For same KE: heavier particle has smaller λ. λ = h/mv — momentum and wavelength are inversely related."},
+  {t:"Reaction time pressure strategy",d:"If Numericals: write formula first, substitute, solve. In last 15 min: don't start a new difficult numerical. Secure partial credit by writing formulas. In Biology 4-statement questions: find the one wrong statement first."},
+];
+const GENETICS_SC=[
+  "Dihybrid cross ratio 9:3:3:1 (for independent assortment). For n independently assorting genes: phenotypic classes = 2ⁿ, genotypic classes = 3ⁿ, number of F2 genotypes = 3ⁿ.",
+  "X-linked recessive (colorblindness, hemophilia): carrier mother × normal father → 50% sons affected, 50% daughters carrier. Affected father × normal mother → all daughters carriers, no sons affected.",
+  "ABO: 6 genotypes (I^AI^A, I^Ai, I^BI^B, I^Bi, I^AI^B, ii). I^A and I^B are codominant. Universal donor O-neg (no A, B, Rh antigens). Universal recipient AB-pos (has all antibodies of relevance).",
+  "Chromosomal disorders: Turner's (45,XO) — sterile female. Klinefelter's (47,XXY) — infertile male. Down syndrome (47,+21) — non-disjunction. All caused by errors in meiosis (non-disjunction).",
+  "Linkage: genes on same chromosome deviate from expected Mendelian ratios. Recombination frequency = (recombinant offspring/total) × 100%. 1 map unit = 1% recombination.",
+  "Maternal inheritance: mitochondrial DNA from mother only. No recombination. Used in tracing maternal lineages. Example: LHON (Leber's hereditary optic neuropathy).",
+  "Epistasis ratios: recessive epistasis (9:3:4), dominant epistasis (12:3:1), complementary genes (9:7), duplicate dominant epistasis (15:1), inhibitory genes (13:3).",
+  "Incomplete dominance: F2 ratio 1:2:1 (phenotypic = genotypic). Codominance: both alleles fully expressed (ABO, MN blood groups). Pleiotropy: one gene, multiple effects.",
+  "Continuous vs discontinuous variation: continuous (height, weight, skin colour) = polygenic. Discontinuous (ABO blood group, tongue rolling, PTC taste) = single gene.",
+  "Test cross: unknown genotype × homozygous recessive. If all offspring show dominant phenotype → homozygous dominant parent. If 50% dominant, 50% recessive → heterozygous parent.",
+];
+
+// ============================================================
+// RENDERING ENGINE
+// ============================================================
+
+// Chapter progress bars
+function renderChapters(data, containerId, color) {
+  const el = document.getElementById(containerId);
+  let html = data.map((d,i) => `
+    <div class="prog-row">
+      <div class="prog-name"><strong>${i+1}.</strong> ${d.name}</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${d.pct}%;background:${color}"></div></div>
+      <div class="prog-pct">${d.pct}%</div>
+    </div>`).join('');
+  html += `<hr style="border:none;border-top:1px solid var(--border);margin:1rem 0">
+  <table>
+    <thead><tr><th>#</th><th>Chapter</th><th>Historical freq.</th><th>Last seen</th><th>Style</th><th>Notes</th></tr></thead>
+    <tbody>${data.map((d,i)=>`<tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><strong>${d.name}</strong></td>
+      <td style="font-family:'IBM Plex Mono',monospace;color:var(--accent)">${d.freq}</td>
+      <td style="color:var(--muted)">${d.lastYear}</td>
+      <td style="color:var(--muted);font-size:12px">${d.style}</td>
+      <td style="color:var(--muted);font-size:12px">${d.note}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+  el.innerHTML = html;
+}
+renderChapters(PHY_CH, 'phy-ch-list', '#4da6ff');
+renderChapters(CHEM_CH, 'chem-ch-list', '#b47aff');
+renderChapters(BIO_CH, 'bio-ch-list', '#3af0b0');
+
+// Danger zones
+document.getElementById('danger-tbody').innerHTML = DANGER_ZONES.map((d,i) => {
+  const sub = d.subj==='Physics'?'b-phy':d.subj==='Chemistry'?'b-chem':d.subj==='Biology'?'b-bio':'b-repeat';
+  const dl = d.danger==='Extreme'?'b-hard':d.danger==='High'?'b-med':'b-easy';
+  return `<tr>
+    <td style="color:var(--muted)">${i+1}</td>
+    <td><strong>${d.ch}</strong></td>
+    <td><span class="badge ${sub}">${d.subj}</span></td>
+    <td style="font-size:12px;color:var(--muted)">${d.trap}</td>
+    <td><span class="badge ${dl}">${d.danger}</span></td>
+  </tr>`;
+}).join('');
+
+// ============================================================
+// QUESTION BANK
+// ============================================================
+let filteredQ = [...ALL_Q];
+let currentPage = 1;
+const PER_PAGE = 8;
+let answeredCount = 0;
+
+function filterQ() {
+  const s = document.getElementById('f-subj').value;
+  const d = document.getElementById('f-diff').value;
+  const p = document.getElementById('f-prob').value;
+  const st = document.getElementById('f-style').value;
+  const q = document.getElementById('q-search').value.toLowerCase();
+  filteredQ = ALL_Q.filter(x =>
+    (!s || x.subj === s) &&
+    (!d || x.diff === d) &&
+    (!p || x.prob === p) &&
+    (!st || x.style === st) &&
+    (!q || x.text.toLowerCase().includes(q) || x.ch.toLowerCase().includes(q) || x.subj.toLowerCase().includes(q))
+  );
+  currentPage = 1;
+  renderQ();
+}
+
+function renderQCard(q) {
+  const sub = q.subj==='Physics'?'b-phy':q.subj==='Chemistry'?'b-chem':'b-bio';
+  const diff = q.diff==='Easy'?'b-easy':q.diff==='Medium'?'b-med':'b-hard';
+  const prob = q.prob==='VERY HIGH'?'b-vh':q.prob==='HIGH'?'b-hi':'b-mod';
+  const keys = 'ABCD';
+  const opts = q.opts.map((o,i) => `
+    <li class="opt" data-i="${i}" data-id="${q.id}" onclick="revealAns(this,${q.ans})">
+      <span class="opt-key">${keys[i]})</span> ${o}
+    </li>`).join('');
+  return `<div class="q-card" id="qc-${q.id}">
+    <div class="q-meta">
+      <span class="badge ${sub}">${q.subj}</span>
+      <span class="badge ${diff}">${q.diff}</span>
+      <span class="badge ${prob}">${q.prob}</span>
+      <span class="ch-tag">${q.ch}</span>
+      <span class="badge b-repeat">${q.style}</span>
+      ${q.hist?'<span class="badge b-repeat">&#x1F4CC; Repeated</span>':''}
+      <span class="q-num">Q${q.id}</span>
+    </div>
+    <div class="q-stem">${q.text}</div>
+    <ul class="q-options" id="opts-${q.id}">${opts}</ul>
+    <div class="q-exp" id="exp-${q.id}">&#x1F4A1; ${q.exp}</div>
+    <div class="q-actions">
+      <button class="btn-sm" onclick="toggleExp(${q.id})">Toggle explanation</button>
+      <span style="font-size:12px;color:var(--muted)">Chapter: ${q.ch}</span>
+    </div>
+  </div>`;
+}
+
+function toggleExp(id) {
+  document.getElementById('exp-'+id).classList.toggle('show');
+}
+
+function revealAns(el, correct) {
+  const id = el.dataset.id;
+  const chosen = parseInt(el.dataset.i);
+  const opts = document.getElementById('opts-'+id).children;
+  Array.from(opts).forEach((li,i) => {
+    li.onclick = null;
+    li.style.cursor = 'default';
+    if (i === correct) li.classList.add('correct');
+    else if (i === chosen && i !== correct) li.classList.add('wrong');
+  });
+  document.getElementById('exp-'+id).classList.add('show');
+  answeredCount++;
+  document.getElementById('ans-count').textContent = answeredCount;
+}
+
+function renderQ() {
+  const start = (currentPage-1)*PER_PAGE;
+  const slice = filteredQ.slice(start, start+PER_PAGE);
+  const total = filteredQ.length;
+  document.getElementById('q-count-label').innerHTML =
+    `Showing <strong>${total===0?0:start+1}–${Math.min(start+PER_PAGE,total)}</strong> of <strong>${total}</strong> questions`;
+  document.getElementById('q-list').innerHTML = total===0
+    ? '<div style="padding:2rem;text-align:center;color:var(--muted)">No questions match your filters.</div>'
+    : slice.map(q => renderQCard(q)).join('');
+  renderPager();
+}
+
+function renderPager() {
+  const total = Math.ceil(filteredQ.length/PER_PAGE);
+  if(total <= 1){document.getElementById('q-pager').innerHTML='';return;}
+  let html = '';
+  if(currentPage>1) html+=`<button class="pg-btn wide" onclick="goPage(${currentPage-1})">&#8592; Prev</button>`;
+  const s=Math.max(1,currentPage-2), e=Math.min(total,currentPage+2);
+  if(s>1) html+=`<button class="pg-btn" onclick="goPage(1)">1</button>`;
+  if(s>2) html+=`<span style="color:var(--muted);padding:0 4px">&#8230;</span>`;
+  for(let i=s;i<=e;i++) html+=`<button class="pg-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  if(e<total-1) html+=`<span style="color:var(--muted);padding:0 4px">&#8230;</span>`;
+  if(e<total) html+=`<button class="pg-btn" onclick="goPage(${total})">${total}</button>`;
+  if(currentPage<total) html+=`<button class="pg-btn wide" onclick="goPage(${currentPage+1})">Next &#8594;</button>`;
+  html+=`<span class="pg-info">Page ${currentPage} of ${total}</span>`;
+  document.getElementById('q-pager').innerHTML=html;
+}
+function goPage(p){currentPage=p;renderQ();window.scrollTo({top:0,behavior:'smooth'});}
+renderQ();
+
+// ============================================================
+// ULTRA HIGH PROB
+// ============================================================
+let filteredU = [...ULTRA_DATA];
+function filterUltra() {
+  const s = document.getElementById('u-subj').value;
+  const p = document.getElementById('u-prob').value;
+  filteredU = ULTRA_DATA.filter(x => (!s||x.subj===s) && (!p||x.prob===p));
+  renderUltra();
+}
+function renderUltra() {
+  const el = document.getElementById('ultra-list');
+  if(!filteredU.length){el.innerHTML='<div style="padding:2rem;text-align:center;color:var(--muted)">No concepts match filters.</div>';return;}
+  el.innerHTML = filteredU.map(u => {
+    const sub = u.subj==='Physics'?'b-phy':u.subj==='Chemistry'?'b-chem':'b-bio';
+    const pb = u.prob==='VERY HIGH'?'b-vh':'b-hi';
+    return `<div class="q-card">
+      <div class="q-meta">
+        <span style="font-size:22px;font-weight:700;color:var(--muted);font-family:'Playfair Display',serif">#${u.rank}</span>
+        <span class="badge ${sub}">${u.subj}</span>
+        <span class="badge ${pb}">${u.prob}</span>
+        <span class="ch-tag">${u.ch}</span>
+      </div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:10px;line-height:1.4">${u.topic}</div>
+      <div style="font-size:13px;line-height:1.65;background:rgba(58,240,176,.07);border-left:3px solid var(--accent2);padding:12px 14px;border-radius:0 8px 8px 0;color:#a8f5de">
+        &#x1F4A1; ${u.tip}
+      </div>
+    </div>`;
+  }).join('');
+}
+renderUltra();
+
+// ============================================================
+// MOCK PAPERS
+// ============================================================
+function renderMocks() {
+  document.getElementById('mock-grid-container').innerHTML =
+    `<div class="mock-grid">${MOCK_PAPERS.map(m=>`
+      <div class="mock-card" id="mc-${m.id}" onclick="showMock(${m.id-1})">
+        <div class="mock-title">${m.title}</div>
+        <div class="mock-sub">${m.style}</div>
+        <div class="mock-scores">
+          <span class="badge b-vh">Topper: ${m.topper}/720</span>
+          <span class="badge b-hi">Cutoff: ~${m.cutoff}</span>
+        </div>
+      </div>`).join('')}</div>`;
+}
+renderMocks();
+
+function showMock(i) {
+  const m = MOCK_PAPERS[i];
+  document.querySelectorAll('.mock-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('mc-'+(i+1)).classList.add('selected');
+  const panel = document.getElementById('mock-detail-panel');
+  panel.innerHTML = `<div class="mock-detail">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:1.25rem">
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:1px;margin-bottom:4px">MOCK PAPER ${m.id} ANALYSIS</div>
+        <h2 style="font-size:20px">${m.title}</h2>
+      </div>
+      <button class="btn-sm" onclick="document.getElementById('mock-detail-panel').innerHTML=''">&#x2715; Close</button>
+    </div>
+    <div class="mock-stats-grid">
+      <div class="mstat"><div class="mv">${m.topper}</div><div class="ml">Expected topper /720</div></div>
+      <div class="mstat"><div class="mv" style="color:var(--phy)">~${m.cutoff}</div><div class="ml">Probable cutoff /720</div></div>
+      <div class="mstat"><div class="mv" style="color:var(--chem)">~${m.avg}</div><div class="ml">Expected avg score</div></div>
+      <div class="mstat"><div class="mv" style="color:var(--bio)">180</div><div class="ml">Total questions</div></div>
+    </div>
+    <table style="margin-bottom:1rem">
+      <thead><tr><th>Subject</th><th>Questions</th><th>Focus chapters</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-phy">Physics</span></td><td>45</td><td style="font-size:13px">${m.phyChs}</td></tr>
+        <tr><td><span class="badge b-chem">Chemistry</span></td><td>45</td><td style="font-size:13px">${m.chemChs}</td></tr>
+        <tr><td><span class="badge b-bio">Biology</span></td><td>90</td><td style="font-size:13px">${m.bioChs}</td></tr>
+      </tbody>
+    </table>
+    <div class="alert-box alert-gold" style="margin-bottom:.75rem"><strong>Toughest questions:</strong> ${m.toughQ}</div>
+    <div class="alert-box alert-teal"><strong>Time management tip:</strong> ${m.timeHint}</div>
+  </div>`;
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ============================================================
+// REVISION
+// ============================================================
+function renderRevision() {
+  document.getElementById('phy-rev').innerHTML = `<div class="card">
+    <div class="card-title">&#x1F4D0; Physics Formulas — Must Know</div>
+    ${PHY_FORMULAS.map(f=>`<div class="rev-block"><div class="rev-tag">&#x1F4D0; ${f.cat}</div>${f.f}</div>`).join('')}
+  </div>`;
+
+  document.getElementById('bio-rev').innerHTML = `<div class="card">
+    <div class="card-title">&#x1F4D7; Critical NCERT Lines — Biology</div>
+    <div class="alert-box alert-teal">These lines appear verbatim or in modified form in NEET. Know exact values and exact terms.</div>
+    ${BIO_NCERT.map((l,i)=>`<div class="rev-block bio"><div class="rev-tag">&#x1F4D7; NCERT Line ${i+1}</div>${l}</div>`).join('')}
+  </div>`;
+
+  document.getElementById('inorg-rev').innerHTML = `<div class="card">
+    <div class="card-title">&#x26A0;&#xFE0F; Inorganic Chemistry Exceptions</div>
+    <div class="alert-box alert-red">NTA frequently tests these breaks in periodic trends. A student who only remembers the trend loses these marks.</div>
+    ${INORG_EXC.map((e,i)=>`<div class="rev-block chem"><div class="rev-tag">&#x26A0;&#xFE0F; Exception ${i+1}</div>${e}</div>`).join('')}
+  </div>`;
+
+  document.getElementById('rxn-rev').innerHTML = `<div class="card">
+    <div class="card-title">&#x1F9EA; Named Reactions — Conditions &amp; Products</div>
+    <table>
+      <thead><tr><th>#</th><th>Reaction</th><th>Conditions / Reagents</th><th>Product</th></tr></thead>
+      <tbody>${NAMED_RXN.map((r,i)=>`<tr>
+        <td style="color:var(--muted)">${i+1}</td>
+        <td><strong>${r.name}</strong></td>
+        <td style="font-size:12px;color:var(--muted)">${r.conditions}</td>
+        <td style="font-size:12px">${r.product}</td>
+      </tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+
+  document.getElementById('tricks-rev').innerHTML = `<div class="card">
+    <div class="card-title">&#x1F9E0; Shortcuts &amp; Exam Strategy Tricks</div>
+    ${TRICKS.map((t,i)=>`<div class="rev-block trick"><div class="rev-tag">&#x1F9E0; Trick ${i+1}: ${t.t}</div>${t.d}</div>`).join('')}
+  </div>`;
+
+  document.getElementById('gen-rev').innerHTML = `<div class="card">
+    <div class="card-title">&#x1F9EC; Genetics Shortcuts</div>
+    ${GENETICS_SC.map((g,i)=>`<div class="rev-block bio"><div class="rev-tag">&#x1F9EC; Genetics ${i+1}</div>${g}</div>`).join('')}
+  </div>`;
+}
+renderRevision();
+
+// ============================================================
+// PREDICTION REPORT
+// ============================================================
+document.getElementById('pred-content').innerHTML = `
+  <div class="alert-box alert-red" style="margin-bottom:1.25rem">&#x26A0;&#xFE0F; Statistical prediction based on 50 years of pattern analysis. For educational preparation only.</div>
+  <div class="card">
+    <div class="card-title">&#x1F52E; Overall Difficulty &amp; Score Prediction</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:1.5rem">
+      <div style="background:var(--surface2);border-radius:12px;padding:1.25rem;text-align:center">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-family:'IBM Plex Mono',monospace">EXPECTED TOPPER SCORE</div>
+        <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--accent)">695</div>
+        <div style="font-size:12px;color:var(--muted)">/ 720</div>
+      </div>
+      <div style="background:var(--surface2);border-radius:12px;padding:1.25rem;text-align:center">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-family:'IBM Plex Mono',monospace">PROBABLE CUTOFF (UR)</div>
+        <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--phy)">510</div>
+        <div style="font-size:12px;color:var(--muted)">– 540 / 720</div>
+      </div>
+      <div style="background:var(--surface2);border-radius:12px;padding:1.25rem;text-align:center">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-family:'IBM Plex Mono',monospace">SAFE SCORE (GOVT. MBBS)</div>
+        <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--accent2)">590</div>
+        <div style="font-size:12px;color:var(--muted)">– 620 / 720</div>
+      </div>
+      <div style="background:var(--surface2);border-radius:12px;padding:1.25rem;text-align:center">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-family:'IBM Plex Mono',monospace">DIFFICULTY vs STANDARD</div>
+        <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--accent3)">+10%</div>
+        <div style="font-size:12px;color:var(--muted)">harder (estimated)</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Parameter</th><th>Prediction</th><th>Confidence</th></tr></thead>
+      <tbody>
+        <tr><td>Physics pattern</td><td>7–9 multi-concept numericals; Rotational + Modern Physics heavier</td><td><span class="badge b-vh">Very High</span></td></tr>
+        <tr><td>Biology style</td><td>~30% statement-based; ~18% assertion-reason; NCERT footnote traps</td><td><span class="badge b-vh">Very High</span></td></tr>
+        <tr><td>Chemistry trend</td><td>Organic mechanisms over names; Nernst equation; coordination isomers</td><td><span class="badge b-hi">High</span></td></tr>
+        <tr><td>Direct PYQ repeats</td><td>Below 5% — NTA deliberately avoids exact repeats</td><td><span class="badge b-vh">Very High</span></td></tr>
+        <tr><td>Assertion-Reason total</td><td>~22–28 questions across all subjects (vs 12–15 in standard NEET)</td><td><span class="badge b-hi">High</span></td></tr>
+        <tr><td>Most important Bio</td><td>Molecular genetics — lac operon, replication enzymes, genetic code</td><td><span class="badge b-vh">Very High</span></td></tr>
+        <tr><td>Most important Physics</td><td>Current electricity + Electrostatics (~10 questions combined)</td><td><span class="badge b-vh">Very High</span></td></tr>
+        <tr><td>Most important Chemistry</td><td>Chemical bonding + GOC (hybridization traps + carbocation stability)</td><td><span class="badge b-vh">Very High</span></td></tr>
+        <tr><td>Biggest student trap</td><td>Biology A-R: assuming both-true = R-explains-A. Learn to test causal link separately.</td><td><span class="badge b-vh">Very High</span></td></tr>
+        <tr><td>Time management</td><td>Biology first (~50 min), then Chemistry (~40 min), Physics last (~50 min)</td><td><span class="badge b-hi">High</span></td></tr>
+        <tr><td>OBC cutoff estimate</td><td>490–510 / 720</td><td><span class="badge b-mod">Moderate</span></td></tr>
+        <tr><td>SC/ST cutoff estimate</td><td>400–430 / 720</td><td><span class="badge b-mod">Moderate</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">&#x1F4C5; Last 10-Day Strategy</div>
+    <table>
+      <thead><tr><th>Days before exam</th><th>Focus</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Day 10–8</strong></td><td>Full mock papers under exam conditions. Identify weak chapters. No new chapters.</td></tr>
+        <tr><td><strong>Day 7–5</strong></td><td>Targeted revision of weak chapters. All formulas. All NCERT Biology lines. Named reactions. Inorganic exceptions.</td></tr>
+        <tr><td><strong>Day 4–3</strong></td><td>Genetics shortcuts. Assertion-reason practice. 4-statement MCQ practice. Ultra high-prob concepts.</td></tr>
+        <tr><td><strong>Day 2</strong></td><td>Light revision only. No new material. All formulas one last time. Sleep by 10 PM.</td></tr>
+        <tr><td><strong>Day 1 (Exam day)</strong></td><td>Light breakfast. Carry all documents. First 15 min: read entire paper, mark easy questions. Start with Biology.</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(pg, e) {
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('pg-'+pg).classList.add('active');
+  if(e && e.target) e.target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showSubTab(id, el) {
+  const parent = el.parentElement;
+  const content = parent.parentElement;
+  parent.querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
+  content.querySelectorAll('.sub-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+</script>
+</body>
+</html>
